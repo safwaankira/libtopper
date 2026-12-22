@@ -1,0 +1,32 @@
+Works first try (every hidden check passes)
+
+PRIMARY: 18 prompts inside the exams       without  98.1%   with 100.0%   n=52 each   diff +1.9% [+0.0%, +5.6%]
+6 prompts outside the exams                without   nan%   with   nan%   n=0 each
+  claude-sonnet-5-6                        without  98.1%   with 100.0%   n=52 each   diff +1.9% [+0.0%, +5.6%]
+  json-chat                                without 100.0%   with 100.0%   n=3 each
+  json-cutoff                              without 100.0%   with 100.0%   n=3 each
+  json-config                              without 100.0%   with 100.0%   n=3 each
+  date-tickets                             without 100.0%   with 100.0%   n=3 each
+  date-logs                                without 100.0%   with 100.0%   n=3 each
+  date-invoices                            without  66.7%   with 100.0%   n=3 each
+  html-docs                                without 100.0%   with 100.0%   n=3 each
+  html-tables                              without 100.0%   with 100.0%   n=3 each
+  html-licence                             without 100.0%   with 100.0%   n=3 each
+  pdf-invoice                              without 100.0%   with 100.0%   n=3 each
+  pdf-paper                                without 100.0%   with 100.0%   n=3 each
+  pdf-letters                              without 100.0%   with 100.0%   n=3 each
+  enc-europe                               without 100.0%   with 100.0%   n=3 each
+  enc-asia                                 without 100.0%   with 100.0%   n=3 each
+  enc-russian                              without 100.0%   with 100.0%   n=2 each
+  xlsx-customers                           without 100.0%   with 100.0%   n=2 each
+  xlsx-ledger                              without 100.0%   with 100.0%   n=3 each
+  xlsx-small                               without 100.0%   with 100.0%   n=3 each
+  x-yaml                                   without   nan%   with   nan%   n=0 each
+  x-fuzzy                                  without   nan%   with   nan%   n=0 each
+  x-phone                                  without   nan%   with   nan%   n=0 each
+  x-cron                                   without   nan%   with   nan%   n=0 each
+  x-slug                                   without   nan%   with   nan%   n=0 each
+  x-email                                  without   nan%   with   nan%   n=0 each
+
+called pick_library: 0%   false match outside exams: 0
+mean output tokens: without 3792, with 2666   cost: $5.629

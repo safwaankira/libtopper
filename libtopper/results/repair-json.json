@@ -1,0 +1,511 @@
+{
+ "task": "repair-json",
+ "title": "Parse broken JSON from an LLM",
+ "about": "Model output that is almost JSON: fences, trailing commas, cut-off responses.",
+ "require": [
+  "json",
+  "fix|repair|broken|malformed|invalid|llm|model output|lenient|tolerant|trailing|truncat|almost"
+ ],
+ "not": [
+  "schema",
+  "validate",
+  "yaml",
+  "generate",
+  "serialize",
+  "dump",
+  "pretty",
+  "diff",
+  "query",
+  "jsonl"
+ ],
+ "contract": "solve(text: str) -> the parsed Python value",
+ "ran_at": "2026-12-22",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "offline": true,
+ "cases": [
+  {
+   "id": "valid",
+   "why": "Valid JSON comes back unchanged"
+  },
+  {
+   "id": "big-int",
+   "why": "A 19-digit ID keeps every digit"
+  },
+  {
+   "id": "unicode",
+   "why": "Hindi, emoji and \\u escapes survive"
+  },
+  {
+   "id": "trailing-comma",
+   "why": "Trailing commas in objects and lists"
+  },
+  {
+   "id": "single-quotes",
+   "why": "Single-quoted keys and strings"
+  },
+  {
+   "id": "fence",
+   "why": "Wrapped in a ```json fence"
+  },
+  {
+   "id": "prose",
+   "why": "A chatty sentence before and after"
+  },
+  {
+   "id": "truncated",
+   "why": "Cut off mid-list: keeps what arrived"
+  },
+  {
+   "id": "python-literals",
+   "why": "Python's True, False and None"
+  },
+  {
+   "id": "comments",
+   "why": "// and /* */ comments; a URL in a string is not one"
+  },
+  {
+   "id": "raw-newline",
+   "why": "A real line break inside a string"
+  },
+  {
+   "id": "missing-comma",
+   "why": "A missing comma between fields"
+  },
+  {
+   "id": "inner-quotes",
+   "why": "Unescaped quotes inside a string"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "json-repair",
+   "package": "json-repair",
+   "call": "json_repair.loads(text)",
+   "version": "0.64.10",
+   "license": "MIT",
+   "permissive": true,
+   "installed_packages": 1,
+   "size_mb": 0.2,
+   "passed": 13,
+   "total": 13,
+   "ms": 0.03,
+   "cases": {
+    "valid": {
+     "pass": true,
+     "note": "",
+     "ms": 0.004,
+     "import_ms": 25.0
+    },
+    "big-int": {
+     "pass": true,
+     "note": "",
+     "ms": 0.003,
+     "import_ms": 17.3
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 0.003,
+     "import_ms": 25.1
+    },
+    "trailing-comma": {
+     "pass": true,
+     "note": "",
+     "ms": 0.043,
+     "import_ms": 25.5
+    },
+    "single-quotes": {
+     "pass": true,
+     "note": "",
+     "ms": 0.079,
+     "import_ms": 25.0
+    },
+    "fence": {
+     "pass": true,
+     "note": "",
+     "ms": 0.021,
+     "import_ms": 27.2
+    },
+    "prose": {
+     "pass": true,
+     "note": "",
+     "ms": 0.021,
+     "import_ms": 27.3
+    },
+    "truncated": {
+     "pass": true,
+     "note": "",
+     "ms": 0.046,
+     "import_ms": 20.9
+    },
+    "python-literals": {
+     "pass": true,
+     "note": "",
+     "ms": 0.042,
+     "import_ms": 19.8
+    },
+    "comments": {
+     "pass": true,
+     "note": "",
+     "ms": 0.03,
+     "import_ms": 19.3
+    },
+    "raw-newline": {
+     "pass": true,
+     "note": "",
+     "ms": 0.044,
+     "import_ms": 23.6
+    },
+    "missing-comma": {
+     "pass": true,
+     "note": "",
+     "ms": 0.024,
+     "import_ms": 18.8
+    },
+    "inner-quotes": {
+     "pass": true,
+     "note": "",
+     "ms": 0.045,
+     "import_ms": 19.3
+    }
+   },
+   "code": "import json_repair\n\ndef solve(text):\n    return json_repair.loads(text)\n",
+   "code_sha256": "ff0fb2e9b302ce9a132c535a48fbdbe04237b3521ecf9306ce8fc07518da6905"
+  },
+  {
+   "name": "fast-json-repair",
+   "package": "fast-json-repair",
+   "call": "fast_json_repair.loads(text)",
+   "version": "0.2.3",
+   "license": "MIT License",
+   "permissive": true,
+   "installed_packages": 2,
+   "size_mb": 0.9,
+   "passed": 12,
+   "total": 13,
+   "ms": 0.005,
+   "cases": {
+    "valid": {
+     "pass": true,
+     "note": "",
+     "ms": 0.002,
+     "import_ms": 9.8
+    },
+    "big-int": {
+     "pass": true,
+     "note": "",
+     "ms": 0.002,
+     "import_ms": 14.6
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 0.002,
+     "import_ms": 9.9
+    },
+    "trailing-comma": {
+     "pass": true,
+     "note": "",
+     "ms": 0.006,
+     "import_ms": 15.1
+    },
+    "single-quotes": {
+     "pass": true,
+     "note": "",
+     "ms": 0.005,
+     "import_ms": 12.9
+    },
+    "fence": {
+     "pass": true,
+     "note": "",
+     "ms": 0.005,
+     "import_ms": 14.8
+    },
+    "prose": {
+     "pass": true,
+     "note": "",
+     "ms": 0.006,
+     "import_ms": 11.4
+    },
+    "truncated": {
+     "pass": true,
+     "note": "",
+     "ms": 0.006,
+     "import_ms": 10.7
+    },
+    "python-literals": {
+     "pass": true,
+     "note": "",
+     "ms": 0.004,
+     "import_ms": 11.4
+    },
+    "comments": {
+     "pass": true,
+     "note": "",
+     "ms": 0.005,
+     "import_ms": 11.2
+    },
+    "raw-newline": {
+     "pass": true,
+     "note": "",
+     "ms": 0.006,
+     "import_ms": 14.4
+    },
+    "missing-comma": {
+     "pass": true,
+     "note": "",
+     "ms": 0.005,
+     "import_ms": 15.4
+    },
+    "inner-quotes": {
+     "pass": false,
+     "note": "got {'a': 'she said ', 'hi\"': 'to', 'me\"': None, 'b': 1}",
+     "ms": 0.008,
+     "import_ms": 15.2
+    }
+   },
+   "code": "import fast_json_repair\n\ndef solve(text):\n    return fast_json_repair.loads(text)\n",
+   "code_sha256": "b7a853912f4b05f7ab0b279a9fc3857e05d5a7e637abee63231468aca089d255"
+  },
+  {
+   "name": "dirtyjson",
+   "package": "dirtyjson",
+   "call": "",
+   "version": "1.0.8",
+   "license": "MIT License; Academic Free License (AFL)",
+   "permissive": true,
+   "installed_packages": 1,
+   "size_mb": 0.1,
+   "passed": 7,
+   "total": 13,
+   "ms": 0.016,
+   "cases": {
+    "valid": {
+     "pass": true,
+     "note": "",
+     "ms": 0.022,
+     "import_ms": 1.4
+    },
+    "big-int": {
+     "pass": true,
+     "note": "",
+     "ms": 0.022,
+     "import_ms": 2.7
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 0.016,
+     "import_ms": 2.0
+    },
+    "trailing-comma": {
+     "pass": true,
+     "note": "",
+     "ms": 0.022,
+     "import_ms": 2.1
+    },
+    "single-quotes": {
+     "pass": true,
+     "note": "",
+     "ms": 0.013,
+     "import_ms": 1.3
+    },
+    "fence": {
+     "pass": false,
+     "note": "raised Error: Expecting value: line 1 column 1 (char 0)"
+    },
+    "prose": {
+     "pass": false,
+     "note": "raised Error: Expecting value: line 1 column 1 (char 0)"
+    },
+    "truncated": {
+     "pass": false,
+     "note": "raised Error: Expecting ',' delimiter or ']': line 1 column 26 (char 25)"
+    },
+    "python-literals": {
+     "pass": false,
+     "note": "raised Error: Expecting value: line 1 column 7 (char 6)"
+    },
+    "comments": {
+     "pass": true,
+     "note": "",
+     "ms": 0.016,
+     "import_ms": 1.3
+    },
+    "raw-newline": {
+     "pass": true,
+     "note": "",
+     "ms": 0.011,
+     "import_ms": 1.4
+    },
+    "missing-comma": {
+     "pass": false,
+     "note": "raised Error: Expecting ',' delimiter or '}': line 2 column 2 (char 9)"
+    },
+    "inner-quotes": {
+     "pass": false,
+     "note": "raised Error: Expecting ',' delimiter or '}': line 1 column 18 (char 17)"
+    }
+   },
+   "code": "import dirtyjson\n\ndef solve(text):\n    return plain(dirtyjson.loads(text))\n\ndef plain(v):\n    # dirtyjson returns its own dict/list types; convert to builtins\n    if isinstance(v, dict) or hasattr(v, \"items\"):\n        return {k: plain(x) for k, x in v.items()}\n    if isinstance(v, list):\n        return [plain(x) for x in v]\n    return v\n",
+   "code_sha256": "d36c6bb946e75c26fb37b16058fcef8f68edda952db2ae9693dd648d96ca25ac"
+  },
+  {
+   "name": "json5",
+   "package": "json5",
+   "call": "",
+   "version": "0.17.3",
+   "license": "Apache-2.0",
+   "permissive": true,
+   "installed_packages": 1,
+   "size_mb": 0.1,
+   "passed": 6,
+   "total": 13,
+   "ms": 0.271,
+   "cases": {
+    "valid": {
+     "pass": true,
+     "note": "",
+     "ms": 0.396,
+     "import_ms": 5.4
+    },
+    "big-int": {
+     "pass": true,
+     "note": "",
+     "ms": 0.205,
+     "import_ms": 6.6
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 0.241,
+     "import_ms": 6.7
+    },
+    "trailing-comma": {
+     "pass": true,
+     "note": "",
+     "ms": 0.488,
+     "import_ms": 6.5
+    },
+    "single-quotes": {
+     "pass": true,
+     "note": "",
+     "ms": 0.29,
+     "import_ms": 6.9
+    },
+    "fence": {
+     "pass": false,
+     "note": "raised ValueError: <string>:1 Unexpected \"`\" at column 1"
+    },
+    "prose": {
+     "pass": false,
+     "note": "raised ValueError: <string>:1 Unexpected \"S\" at column 1"
+    },
+    "truncated": {
+     "pass": false,
+     "note": "raised ValueError: <string>:1 Unexpected end of input at column 26"
+    },
+    "python-literals": {
+     "pass": false,
+     "note": "raised ValueError: <string>:1 Unexpected \"T\" at column 7"
+    },
+    "comments": {
+     "pass": true,
+     "note": "",
+     "ms": 0.253,
+     "import_ms": 4.7
+    },
+    "raw-newline": {
+     "pass": false,
+     "note": "raised ValueError: <string>:1 Unexpected \"\n\" at column 16"
+    },
+    "missing-comma": {
+     "pass": false,
+     "note": "raised ValueError: <string>:2 Unexpected \"\"\" at column 2"
+    },
+    "inner-quotes": {
+     "pass": false,
+     "note": "raised ValueError: <string>:1 Unexpected \"h\" at column 18"
+    }
+   },
+   "code": "import json5\n\ndef solve(text):\n    return json5.loads(text)\n",
+   "code_sha256": "5556e88b61544a2fb8b2d9a0fbca4256e66e99d86fbe12de6e1cbb37577730d2"
+  },
+  {
+   "name": "stdlib",
+   "package": "stdlib",
+   "call": "",
+   "version": "3.13.18",
+   "license": "PSF-2.0",
+   "permissive": true,
+   "installed_packages": 0,
+   "size_mb": 0.0,
+   "passed": 3,
+   "total": 13,
+   "ms": 0.002,
+   "cases": {
+    "valid": {
+     "pass": true,
+     "note": "",
+     "ms": 0.003,
+     "import_ms": 0.1
+    },
+    "big-int": {
+     "pass": true,
+     "note": "",
+     "ms": 0.002,
+     "import_ms": 0.1
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 0.002,
+     "import_ms": 0.1
+    },
+    "trailing-comma": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Illegal trailing comma before end of array: line 1 column 12 (char 11)"
+    },
+    "single-quotes": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    },
+    "fence": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    "prose": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    "truncated": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting ',' delimiter: line 1 column 26 (char 25)"
+    },
+    "python-literals": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting value: line 1 column 7 (char 6)"
+    },
+    "comments": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 26 (char 27)"
+    },
+    "raw-newline": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Invalid control character at: line 1 column 16 (char 15)"
+    },
+    "missing-comma": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting ',' delimiter: line 2 column 2 (char 9)"
+    },
+    "inner-quotes": {
+     "pass": false,
+     "note": "raised JSONDecodeError: Expecting ',' delimiter: line 1 column 18 (char 17)"
+    }
+   },
+   "code": "import json\n\ndef solve(text):\n    return json.loads(text)\n",
+   "code_sha256": "70a27e42c7d2ab13f6db6c84b79b71f4047e5e4aa0d65424dfbcce7d66901f31"
+  }
+ ]
+}

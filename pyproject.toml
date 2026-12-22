@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "libtopper"
+version = "0.1.0"
+description = "A short, tested list of Python libraries for your coding agent."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+libtopper = "libtopper.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["libtopper"]

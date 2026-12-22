@@ -1,0 +1,461 @@
+{
+ "task": "read-xlsx",
+ "title": "Read an Excel file",
+ "about": "Every sheet as rows of Python values, in the cell positions Excel shows.",
+ "require": [
+  "excel|xlsx|spreadsheet|workbook",
+  "read|load|pars|open|import|extract|ingest"
+ ],
+ "not": [
+  "write",
+  "create",
+  "generate",
+  "chart",
+  "xls ",
+  "style",
+  "csv",
+  "export",
+  "edit"
+ ],
+ "contract": "solve(path: str) -> {sheet name: rows from cell A1}; empty cells are None, '' or NaN",
+ "ran_at": "2026-12-22",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "offline": true,
+ "cases": [
+  {
+   "id": "sheets",
+   "why": "Every sheet, in order"
+  },
+  {
+   "id": "leading-zeros",
+   "why": "Text ID 00742 keeps its zeros"
+  },
+  {
+   "id": "date",
+   "why": "A date cell is a date, not 46378"
+  },
+  {
+   "id": "datetime",
+   "why": "A date with a time keeps the time"
+  },
+  {
+   "id": "whole-number",
+   "why": "3 comes back as 3, not 3.0"
+  },
+  {
+   "id": "bool",
+   "why": "TRUE is True, not 1"
+  },
+  {
+   "id": "formula",
+   "why": "A formula gives its saved value"
+  },
+  {
+   "id": "unicode",
+   "why": "Zoë survives"
+  },
+  {
+   "id": "offset",
+   "why": "A table starting at B3 stays at B3"
+  },
+  {
+   "id": "merged",
+   "why": "A merged title sits in its first cell"
+  },
+  {
+   "id": "literal-na",
+   "why": "The words NA and null stay text"
+  },
+  {
+   "id": "gaps",
+   "why": "Blank cells and blank rows keep their place"
+  },
+  {
+   "id": "error-cell",
+   "why": "#DIV/0! is visible, not silently blank"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "openpyxl",
+   "package": "openpyxl",
+   "call": "load_workbook(path, data_only=True)",
+   "version": "3.1.5",
+   "license": "MIT License",
+   "permissive": true,
+   "installed_packages": 2,
+   "size_mb": 0.9,
+   "passed": 13,
+   "total": 13,
+   "ms": 5.162,
+   "cases": {
+    "sheets": {
+     "pass": true,
+     "note": "",
+     "ms": 5.294,
+     "import_ms": 97.2
+    },
+    "leading-zeros": {
+     "pass": true,
+     "note": "",
+     "ms": 5.201,
+     "import_ms": 95.8
+    },
+    "date": {
+     "pass": true,
+     "note": "",
+     "ms": 4.75,
+     "import_ms": 93.7
+    },
+    "datetime": {
+     "pass": true,
+     "note": "",
+     "ms": 5.11,
+     "import_ms": 83.3
+    },
+    "whole-number": {
+     "pass": true,
+     "note": "",
+     "ms": 3.77,
+     "import_ms": 71.7
+    },
+    "bool": {
+     "pass": true,
+     "note": "",
+     "ms": 5.252,
+     "import_ms": 97.1
+    },
+    "formula": {
+     "pass": true,
+     "note": "",
+     "ms": 5.25,
+     "import_ms": 98.1
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 5.251,
+     "import_ms": 97.3
+    },
+    "offset": {
+     "pass": true,
+     "note": "",
+     "ms": 3.465,
+     "import_ms": 67.2
+    },
+    "merged": {
+     "pass": true,
+     "note": "",
+     "ms": 4.006,
+     "import_ms": 148.4
+    },
+    "literal-na": {
+     "pass": true,
+     "note": "",
+     "ms": 5.162,
+     "import_ms": 132.0
+    },
+    "gaps": {
+     "pass": true,
+     "note": "",
+     "ms": 5.257,
+     "import_ms": 89.7
+    },
+    "error-cell": {
+     "pass": true,
+     "note": "",
+     "ms": 3.645,
+     "import_ms": 67.3
+    }
+   },
+   "code": "from openpyxl import load_workbook\n\ndef solve(path):\n    wb = load_workbook(path, data_only=True)   # data_only: values, not formulas\n    return {ws.title: [list(row) for row in ws.iter_rows(min_row=1, min_col=1, values_only=True)] for ws in wb}\n",
+   "code_sha256": "04d2f2a57454cdcccfd8cfbd846e2e02e5320d00e0f2f29c973a10326e48d4f5"
+  },
+  {
+   "name": "pandas-openpyxl",
+   "package": "pandas openpyxl",
+   "call": "",
+   "version": "3.1.2",
+   "license": "BSD-3-Clause",
+   "permissive": true,
+   "installed_packages": 6,
+   "size_mb": 98.1,
+   "passed": 12,
+   "total": 13,
+   "ms": 6.177,
+   "cases": {
+    "sheets": {
+     "pass": true,
+     "note": "",
+     "ms": 5.623,
+     "import_ms": 193.1
+    },
+    "leading-zeros": {
+     "pass": true,
+     "note": "",
+     "ms": 5.677,
+     "import_ms": 199.1
+    },
+    "date": {
+     "pass": true,
+     "note": "",
+     "ms": 6.177,
+     "import_ms": 232.4
+    },
+    "datetime": {
+     "pass": true,
+     "note": "",
+     "ms": 6.278,
+     "import_ms": 209.9
+    },
+    "whole-number": {
+     "pass": true,
+     "note": "",
+     "ms": 6.488,
+     "import_ms": 209.2
+    },
+    "bool": {
+     "pass": true,
+     "note": "",
+     "ms": 6.148,
+     "import_ms": 206.9
+    },
+    "formula": {
+     "pass": true,
+     "note": "",
+     "ms": 5.91,
+     "import_ms": 207.3
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 7.614,
+     "import_ms": 206.1
+    },
+    "offset": {
+     "pass": true,
+     "note": "",
+     "ms": 6.074,
+     "import_ms": 278.9
+    },
+    "merged": {
+     "pass": true,
+     "note": "",
+     "ms": 7.049,
+     "import_ms": 221.3
+    },
+    "literal-na": {
+     "pass": true,
+     "note": "",
+     "ms": 5.973,
+     "import_ms": 205.9
+    },
+    "gaps": {
+     "pass": true,
+     "note": "",
+     "ms": 7.224,
+     "import_ms": 240.4
+    },
+    "error-cell": {
+     "pass": false,
+     "note": "got nan",
+     "ms": 7.648,
+     "import_ms": 247.2
+    }
+   },
+   "code": "import pandas as pd\n\ndef solve(path):\n    sheets = pd.read_excel(path, sheet_name=None, header=None, dtype=object, keep_default_na=False)\n    return {n: df.values.tolist() for n, df in sheets.items()}\n",
+   "code_sha256": "52f8e5f0992ab29962c7ae92312636b323e2153fa493446c21568deaa8d25d18"
+  },
+  {
+   "name": "python-calamine",
+   "package": "python-calamine",
+   "call": "CalamineWorkbook.from_path(path)",
+   "version": "0.10.0",
+   "license": "MIT",
+   "permissive": true,
+   "installed_packages": 1,
+   "size_mb": 2.7,
+   "passed": 11,
+   "total": 13,
+   "ms": 0.206,
+   "cases": {
+    "sheets": {
+     "pass": true,
+     "note": "",
+     "ms": 0.215,
+     "import_ms": 1.2
+    },
+    "leading-zeros": {
+     "pass": true,
+     "note": "",
+     "ms": 0.214,
+     "import_ms": 1.1
+    },
+    "date": {
+     "pass": true,
+     "note": "",
+     "ms": 0.293,
+     "import_ms": 1.4
+    },
+    "datetime": {
+     "pass": true,
+     "note": "",
+     "ms": 0.209,
+     "import_ms": 1.4
+    },
+    "whole-number": {
+     "pass": false,
+     "note": "got 3.0",
+     "ms": 0.206,
+     "import_ms": 1.2
+    },
+    "bool": {
+     "pass": true,
+     "note": "",
+     "ms": 0.209,
+     "import_ms": 1.2
+    },
+    "formula": {
+     "pass": true,
+     "note": "",
+     "ms": 0.178,
+     "import_ms": 1.2
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 0.182,
+     "import_ms": 1.2
+    },
+    "offset": {
+     "pass": true,
+     "note": "",
+     "ms": 0.205,
+     "import_ms": 1.2
+    },
+    "merged": {
+     "pass": true,
+     "note": "",
+     "ms": 0.225,
+     "import_ms": 1.2
+    },
+    "literal-na": {
+     "pass": true,
+     "note": "",
+     "ms": 0.174,
+     "import_ms": 1.3
+    },
+    "gaps": {
+     "pass": true,
+     "note": "",
+     "ms": 0.174,
+     "import_ms": 1.3
+    },
+    "error-cell": {
+     "pass": false,
+     "note": "got ''",
+     "ms": 0.2,
+     "import_ms": 1.2
+    }
+   },
+   "code": "from python_calamine import CalamineWorkbook\n\ndef solve(path):\n    wb = CalamineWorkbook.from_path(path)\n    return {n: wb.get_sheet_by_name(n).to_python(skip_empty_area=False) for n in wb.sheet_names}\n",
+   "code_sha256": "49ff245a987b442a36715caaaa6d91682688e230ee11dd18b6f4a6f4fb191708"
+  },
+  {
+   "name": "pandas-defaults",
+   "package": "pandas openpyxl",
+   "call": "",
+   "version": "3.1.2",
+   "license": "BSD-3-Clause",
+   "permissive": true,
+   "installed_packages": 6,
+   "size_mb": 98.1,
+   "passed": 11,
+   "total": 13,
+   "ms": 9.135,
+   "cases": {
+    "sheets": {
+     "pass": true,
+     "note": "",
+     "ms": 7.069,
+     "import_ms": 267.1
+    },
+    "leading-zeros": {
+     "pass": true,
+     "note": "",
+     "ms": 9.135,
+     "import_ms": 286.8
+    },
+    "date": {
+     "pass": true,
+     "note": "",
+     "ms": 9.894,
+     "import_ms": 314.0
+    },
+    "datetime": {
+     "pass": true,
+     "note": "",
+     "ms": 10.563,
+     "import_ms": 314.3
+    },
+    "whole-number": {
+     "pass": true,
+     "note": "",
+     "ms": 6.434,
+     "import_ms": 213.2
+    },
+    "bool": {
+     "pass": true,
+     "note": "",
+     "ms": 6.443,
+     "import_ms": 215.3
+    },
+    "formula": {
+     "pass": true,
+     "note": "",
+     "ms": 10.636,
+     "import_ms": 221.8
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 9.933,
+     "import_ms": 298.5
+    },
+    "offset": {
+     "pass": true,
+     "note": "",
+     "ms": 10.159,
+     "import_ms": 301.5
+    },
+    "merged": {
+     "pass": true,
+     "note": "",
+     "ms": 10.821,
+     "import_ms": 315.8
+    },
+    "literal-na": {
+     "pass": false,
+     "note": "got nan",
+     "ms": 5.722,
+     "import_ms": 212.5
+    },
+    "gaps": {
+     "pass": true,
+     "note": "",
+     "ms": 5.965,
+     "import_ms": 189.4
+    },
+    "error-cell": {
+     "pass": false,
+     "note": "got nan",
+     "ms": 5.728,
+     "import_ms": 184.4
+    }
+   },
+   "code": "import pandas as pd\n\ndef solve(path):\n    sheets = pd.read_excel(path, sheet_name=None, header=None)\n    return {n: df.values.tolist() for n, df in sheets.items()}\n",
+   "code_sha256": "17acce5c0b3e3029fcef2d7ba2b1b72c9c74d5401fd96968848ffb9cfc3af17d"
+  }
+ ]
+}

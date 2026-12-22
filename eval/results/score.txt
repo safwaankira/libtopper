@@ -1,0 +1,33 @@
+Works first try (every hidden check passes)
+
+PRIMARY: 18 prompts inside the exams       without  93.9%   with  93.3%   n=180 each   diff -0.6% [-4.4%, +3.3%]
+6 prompts outside the exams                without 100.0%   with 100.0%   n=60 each   diff +0.0% [+0.0%, +0.0%]
+  claude-haiku-5-5                         without  88.9%   with  86.7%   n=90 each   diff -2.2% [-10.0%, +4.4%]
+  claude-sonnet-5-6                        without  98.9%   with 100.0%   n=90 each   diff +1.1% [+0.0%, +3.3%]
+  json-chat                                without 100.0%   with 100.0%   n=10 each
+  json-cutoff                              without 100.0%   with  80.0%   n=10 each
+  json-config                              without 100.0%   with 100.0%   n=10 each
+  date-tickets                             without  90.0%   with 100.0%   n=10 each
+  date-logs                                without 100.0%   with 100.0%   n=10 each
+  date-invoices                            without  50.0%   with  60.0%   n=10 each
+  html-docs                                without 100.0%   with  80.0%   n=10 each
+  html-tables                              without  90.0%   with  90.0%   n=10 each
+  html-licence                             without 100.0%   with 100.0%   n=10 each
+  pdf-invoice                              without 100.0%   with 100.0%   n=10 each
+  pdf-paper                                without  80.0%   with  90.0%   n=10 each
+  pdf-letters                              without 100.0%   with 100.0%   n=10 each
+  enc-europe                               without 100.0%   with 100.0%   n=10 each
+  enc-asia                                 without  90.0%   with 100.0%   n=10 each
+  enc-russian                              without  90.0%   with  80.0%   n=10 each
+  xlsx-customers                           without 100.0%   with 100.0%   n=10 each
+  xlsx-ledger                              without 100.0%   with 100.0%   n=10 each
+  xlsx-small                               without 100.0%   with 100.0%   n=10 each
+  x-yaml                                   without 100.0%   with 100.0%   n=10 each
+  x-fuzzy                                  without 100.0%   with 100.0%   n=10 each
+  x-phone                                  without 100.0%   with 100.0%   n=10 each
+  x-cron                                   without 100.0%   with 100.0%   n=10 each
+  x-slug                                   without 100.0%   with 100.0%   n=10 each
+  x-email                                  without 100.0%   with 100.0%   n=10 each
+
+called pick_library: 67%   false match outside exams: 5
+mean output tokens: without 2085, with 1371   cost: $3.580

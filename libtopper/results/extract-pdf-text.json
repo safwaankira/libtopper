@@ -1,0 +1,570 @@
+{
+ "task": "extract-pdf-text",
+ "title": "Extract text from a PDF",
+ "about": "Digital PDFs, no OCR. Line breaks inside a row or sentence count as failures.",
+ "require": [
+  "pdf",
+  "text|extract|read|pars|content"
+ ],
+ "not": [
+  "tables? (from|in|out)",
+  "extract\\w* tables?",
+  "generate",
+  "create",
+  "write",
+  "merge",
+  "split",
+  "sign",
+  "scan",
+  "ocr",
+  "image",
+  "form",
+  "watermark",
+  "html to pdf",
+  "compress",
+  "to pdf",
+  "render"
+ ],
+ "contract": "solve(path: str) -> str, all pages",
+ "ran_at": "2026-12-22",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "offline": true,
+ "cases": [
+  {
+   "id": "simple",
+   "why": "Two plain pages, in order"
+  },
+  {
+   "id": "columns",
+   "why": "Two columns: left column first, then right"
+  },
+  {
+   "id": "table",
+   "why": "Table cells stay on their own row"
+  },
+  {
+   "id": "unicode",
+   "why": "Polish, Russian and currency signs"
+  },
+  {
+   "id": "kerned",
+   "why": "Spaces restored when the PDF has none"
+  },
+  {
+   "id": "order",
+   "why": "Lines drawn out of order read top to bottom"
+  },
+  {
+   "id": "rotated",
+   "why": "Text on a rotated page"
+  },
+  {
+   "id": "locked",
+   "why": "Encrypted with an empty password"
+  },
+  {
+   "id": "blank",
+   "why": "A page with no text gives an empty result"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "pypdf-layout",
+   "package": "pypdf[crypto]",
+   "call": "page.extract_text(extraction_mode=\"layout\")",
+   "version": "7.4.0",
+   "license": "BSD-3-Clause",
+   "permissive": true,
+   "installed_packages": 4,
+   "size_mb": 18.4,
+   "passed": 8,
+   "total": 9,
+   "ms": 1.085,
+   "cases": {
+    "simple": {
+     "pass": true,
+     "note": "",
+     "ms": 1.464,
+     "import_ms": 103.1
+    },
+    "columns": {
+     "pass": false,
+     "note": "got 'Left one opens                                                  Right one opens\\nLeft two follows                                            '",
+     "ms": 1.085,
+     "import_ms": 103.4
+    },
+    "table": {
+     "pass": true,
+     "note": "",
+     "ms": 1.143,
+     "import_ms": 98.7
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 1.397,
+     "import_ms": 70.4
+    },
+    "kerned": {
+     "pass": true,
+     "note": "",
+     "ms": 1.059,
+     "import_ms": 96.7
+    },
+    "order": {
+     "pass": true,
+     "note": "",
+     "ms": 0.861,
+     "import_ms": 106.1
+    },
+    "rotated": {
+     "pass": true,
+     "note": "",
+     "ms": 0.505,
+     "import_ms": 81.7
+    },
+    "locked": {
+     "pass": true,
+     "note": "",
+     "ms": 1.54,
+     "import_ms": 72.9
+    },
+    "blank": {
+     "pass": true,
+     "note": "",
+     "ms": 0.547,
+     "import_ms": 86.3
+    }
+   },
+   "code": "from pypdf import PdfReader\n\ndef solve(path):\n    pages = PdfReader(path).pages\n    return \"\\n\".join(page.extract_text(extraction_mode=\"layout\") for page in pages)\n",
+   "code_sha256": "dfbbe5f0499665a19f02381e04b3f87218325740fc04c16eeb59a36a8298a35e"
+  },
+  {
+   "name": "pdfminer-six",
+   "package": "pdfminer.six",
+   "call": "pdfminer.high_level.extract_text(path)",
+   "version": "20260107",
+   "license": "MIT",
+   "permissive": true,
+   "installed_packages": 5,
+   "size_mb": 25.7,
+   "passed": 8,
+   "total": 9,
+   "ms": 1.643,
+   "cases": {
+    "simple": {
+     "pass": true,
+     "note": "",
+     "ms": 2.241,
+     "import_ms": 76.5
+    },
+    "columns": {
+     "pass": true,
+     "note": "",
+     "ms": 2.259,
+     "import_ms": 75.4
+    },
+    "table": {
+     "pass": false,
+     "note": "wanted 'Item ?\\\\|? ?Qty ?\\\\|? ?Price', got 'Item\\n\\nRice\\n\\nOil\\n\\nQty\\n\\n3\\n\\n1\\n\\nPrice\\n\\n240\\n\\n185\\n\\n\\x0c'",
+     "ms": 1.643,
+     "import_ms": 64.1
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 3.86,
+     "import_ms": 65.8
+    },
+    "kerned": {
+     "pass": true,
+     "note": "",
+     "ms": 1.297,
+     "import_ms": 69.4
+    },
+    "order": {
+     "pass": true,
+     "note": "",
+     "ms": 1.222,
+     "import_ms": 59.6
+    },
+    "rotated": {
+     "pass": true,
+     "note": "",
+     "ms": 1.077,
+     "import_ms": 59.3
+    },
+    "locked": {
+     "pass": true,
+     "note": "",
+     "ms": 2.99,
+     "import_ms": 67.6
+    },
+    "blank": {
+     "pass": true,
+     "note": "",
+     "ms": 0.685,
+     "import_ms": 53.6
+    }
+   },
+   "code": "from pdfminer.high_level import extract_text\n\ndef solve(path):\n    return extract_text(path)\n",
+   "code_sha256": "574f9fdbe30e4e082bde58ff3e428100ccde884f54cbb5cc63e00fb1a37ce877"
+  },
+  {
+   "name": "pdfplumber",
+   "package": "pdfplumber",
+   "call": "page.extract_text()",
+   "version": "0.11.11",
+   "license": "MIT License",
+   "permissive": true,
+   "installed_packages": 8,
+   "size_mb": 55.2,
+   "passed": 8,
+   "total": 9,
+   "ms": 2.048,
+   "cases": {
+    "simple": {
+     "pass": true,
+     "note": "",
+     "ms": 3.296,
+     "import_ms": 85.8
+    },
+    "columns": {
+     "pass": false,
+     "note": "got 'Left one opens Right one opens\\nLeft two follows Right two follows\\nLeft three ends Right three ends'",
+     "ms": 3.789,
+     "import_ms": 86.3
+    },
+    "table": {
+     "pass": true,
+     "note": "",
+     "ms": 2.048,
+     "import_ms": 66.5
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 3.933,
+     "import_ms": 67.0
+    },
+    "kerned": {
+     "pass": true,
+     "note": "",
+     "ms": 1.882,
+     "import_ms": 70.0
+    },
+    "order": {
+     "pass": true,
+     "note": "",
+     "ms": 1.458,
+     "import_ms": 67.6
+    },
+    "rotated": {
+     "pass": true,
+     "note": "",
+     "ms": 1.342,
+     "import_ms": 74.0
+    },
+    "locked": {
+     "pass": true,
+     "note": "",
+     "ms": 3.272,
+     "import_ms": 82.9
+    },
+    "blank": {
+     "pass": true,
+     "note": "",
+     "ms": 1.124,
+     "import_ms": 82.6
+    }
+   },
+   "code": "import pdfplumber\n\ndef solve(path):\n    with pdfplumber.open(path) as pdf:\n        return \"\\n\".join(page.extract_text() or \"\" for page in pdf.pages)\n",
+   "code_sha256": "363000b88601ef65fc1fc4eb0058e9e20e3717d8d2f47b6d421bd2f254126156"
+  },
+  {
+   "name": "pymupdf-sorted",
+   "package": "pymupdf",
+   "call": "",
+   "version": "2.2",
+   "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+   "permissive": false,
+   "installed_packages": 12,
+   "size_mb": 257.3,
+   "passed": 7,
+   "total": 9,
+   "ms": 1.461,
+   "cases": {
+    "simple": {
+     "pass": true,
+     "note": "",
+     "ms": 1.804,
+     "import_ms": 121.0
+    },
+    "columns": {
+     "pass": false,
+     "note": "got 'Left one opens                                    Right one opens\\nLeft two follows                                    Right two follows\\nLeft'",
+     "ms": 1.303,
+     "import_ms": 91.7
+    },
+    "table": {
+     "pass": true,
+     "note": "",
+     "ms": 1.515,
+     "import_ms": 130.3
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 2.165,
+     "import_ms": 122.6
+    },
+    "kerned": {
+     "pass": true,
+     "note": "",
+     "ms": 1.461,
+     "import_ms": 128.9
+    },
+    "order": {
+     "pass": true,
+     "note": "",
+     "ms": 1.362,
+     "import_ms": 118.7
+    },
+    "rotated": {
+     "pass": false,
+     "note": "wanted 'Landscape scan text reads fine', got 'fine\\nreads\\ntext\\nscan\\nLandscape'",
+     "ms": 1.359,
+     "import_ms": 119.7
+    },
+    "locked": {
+     "pass": true,
+     "note": "",
+     "ms": 2.133,
+     "import_ms": 113.7
+    },
+    "blank": {
+     "pass": true,
+     "note": "",
+     "ms": 0.963,
+     "import_ms": 118.2
+    }
+   },
+   "code": "import pymupdf\n\ndef solve(path):\n    with pymupdf.open(path) as doc:\n        return \"\\n\".join(page.get_text(sort=True) for page in doc)\n",
+   "code_sha256": "48a1538b71d631c47e28cd94a4f1daf2c413a5d5bc06a88ae50c368da3fcea2d"
+  },
+  {
+   "name": "pypdfium2",
+   "package": "pypdfium2",
+   "call": "",
+   "version": "5.15.2",
+   "license": "BSD-3-Clause, Apache-2.0, dependency licenses",
+   "permissive": true,
+   "installed_packages": 1,
+   "size_mb": 8.9,
+   "passed": 6,
+   "total": 9,
+   "ms": 0.395,
+   "cases": {
+    "simple": {
+     "pass": true,
+     "note": "",
+     "ms": 0.478,
+     "import_ms": 27.4
+    },
+    "columns": {
+     "pass": false,
+     "note": "got 'Left one opens Right one opens\\r\\nLeft two follows Right two follows\\r\\nLeft three ends Right three ends'",
+     "ms": 0.426,
+     "import_ms": 26.8
+    },
+    "table": {
+     "pass": false,
+     "note": "wanted 'Item ?\\\\|? ?Qty ?\\\\|? ?Price', got 'Item\\r\\nRice\\r\\nOil\\r\\nQty 31Price\\r\\n240\\r\\n185'",
+     "ms": 0.395,
+     "import_ms": 27.0
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 0.66,
+     "import_ms": 28.1
+    },
+    "kerned": {
+     "pass": true,
+     "note": "",
+     "ms": 0.384,
+     "import_ms": 28.6
+    },
+    "order": {
+     "pass": false,
+     "note": "got 'Third line\\r\\nFirst line\\r\\nSecond line'",
+     "ms": 0.361,
+     "import_ms": 26.6
+    },
+    "rotated": {
+     "pass": true,
+     "note": "",
+     "ms": 0.382,
+     "import_ms": 26.9
+    },
+    "locked": {
+     "pass": true,
+     "note": "",
+     "ms": 0.483,
+     "import_ms": 28.0
+    },
+    "blank": {
+     "pass": true,
+     "note": "",
+     "ms": 0.363,
+     "import_ms": 27.2
+    }
+   },
+   "code": "import pypdfium2 as pdfium\n\ndef solve(path):\n    pdf = pdfium.PdfDocument(path)\n    try:\n        return \"\\n\".join(page.get_textpage().get_text_bounded() for page in pdf)\n    finally:\n        pdf.close()\n",
+   "code_sha256": "becf8249d346eb73b8223b977a486ad2d99498e7da1e00ceffbbf01479026fc8"
+  },
+  {
+   "name": "pypdf",
+   "package": "pypdf[crypto]",
+   "call": "",
+   "version": "7.4.0",
+   "license": "BSD-3-Clause",
+   "permissive": true,
+   "installed_packages": 4,
+   "size_mb": 18.4,
+   "passed": 6,
+   "total": 9,
+   "ms": 0.777,
+   "cases": {
+    "simple": {
+     "pass": true,
+     "note": "",
+     "ms": 0.996,
+     "import_ms": 74.2
+    },
+    "columns": {
+     "pass": false,
+     "note": "got 'Left one opens Right one opens\\nLeft two follows Right two follows\\nLeft three ends Right three ends'",
+     "ms": 1.285,
+     "import_ms": 98.7
+    },
+    "table": {
+     "pass": false,
+     "note": "wanted 'Item ?\\\\|? ?Qty ?\\\\|? ?Price', got 'Item\\nRice\\nOil\\nQty\\n3\\n1\\nPrice\\n240\\n185'",
+     "ms": 0.756,
+     "import_ms": 88.8
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 2.611,
+     "import_ms": 101.1
+    },
+    "kerned": {
+     "pass": true,
+     "note": "",
+     "ms": 0.777,
+     "import_ms": 99.6
+    },
+    "order": {
+     "pass": false,
+     "note": "got 'Third line\\nFirst line\\nSecond line'",
+     "ms": 0.611,
+     "import_ms": 71.6
+    },
+    "rotated": {
+     "pass": true,
+     "note": "",
+     "ms": 0.65,
+     "import_ms": 84.6
+    },
+    "locked": {
+     "pass": true,
+     "note": "",
+     "ms": 1.516,
+     "import_ms": 64.4
+    },
+    "blank": {
+     "pass": true,
+     "note": "",
+     "ms": 0.402,
+     "import_ms": 64.9
+    }
+   },
+   "code": "from pypdf import PdfReader\n\ndef solve(path):\n    return \"\\n\".join(page.extract_text() for page in PdfReader(path).pages)\n",
+   "code_sha256": "de47c19180637ea4d21936929454e018155909ef9d2f325f6b6be097f4c94cbd"
+  },
+  {
+   "name": "pymupdf",
+   "package": "pymupdf",
+   "call": "",
+   "version": "2.2",
+   "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+   "permissive": false,
+   "installed_packages": 12,
+   "size_mb": 257.3,
+   "passed": 6,
+   "total": 9,
+   "ms": 1.11,
+   "cases": {
+    "simple": {
+     "pass": true,
+     "note": "",
+     "ms": 0.911,
+     "import_ms": 112.5
+    },
+    "columns": {
+     "pass": false,
+     "note": "got 'Left one opens\\nRight one opens\\nLeft two follows\\nRight two follows\\nLeft three ends\\nRight three ends\\n'",
+     "ms": 2.038,
+     "import_ms": 126.0
+    },
+    "table": {
+     "pass": false,
+     "note": "wanted 'Item ?\\\\|? ?Qty ?\\\\|? ?Price', got 'Item\\nRice\\nOil\\nQty\\n3\\n1\\nPrice\\n240\\n185\\n'",
+     "ms": 1.012,
+     "import_ms": 100.4
+    },
+    "unicode": {
+     "pass": true,
+     "note": "",
+     "ms": 1.182,
+     "import_ms": 110.2
+    },
+    "kerned": {
+     "pass": true,
+     "note": "",
+     "ms": 2.062,
+     "import_ms": 91.4
+    },
+    "order": {
+     "pass": false,
+     "note": "got 'Third line\\nFirst line\\nSecond line\\n'",
+     "ms": 1.974,
+     "import_ms": 189.5
+    },
+    "rotated": {
+     "pass": true,
+     "note": "",
+     "ms": 1.11,
+     "import_ms": 136.8
+    },
+    "locked": {
+     "pass": true,
+     "note": "",
+     "ms": 1.009,
+     "import_ms": 83.3
+    },
+    "blank": {
+     "pass": true,
+     "note": "",
+     "ms": 1.106,
+     "import_ms": 144.1
+    }
+   },
+   "code": "import pymupdf\n\ndef solve(path):\n    with pymupdf.open(path) as doc:\n        return \"\\n\".join(page.get_text() for page in doc)\n",
+   "code_sha256": "fa43bc902b27150d8d7519c68bbf83c543017485278b0d06de6647a73b35ac50"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+49 complete sets, prompts 18
+usd          without 0.05725  advice 0.05496  list 0.04066
+            list vs advice: -26.0% [-47.9, +20.2]
+            list vs without: -29.0% [-50.4, +4.8]
+            advice vs without: -4.0% [-31.7, +20.2]
+ok           without 98.15  advice 100  list 100
+            list vs advice: +0.0 points [+0.0, +0.0]
+            list vs without: +1.9 points [+0.0, +5.6]
+            advice vs without: +1.9 points [+0.0, +5.6]
+turns        without 2.917  advice 3.694  list 3.056
+            list vs advice: -17.3% [-30.1, +1.2]
+            list vs without: +4.8% [-18.8, +36.2]
+            advice vs without: +26.7% [+6.2, +52.5]
+nruns        without 1.954  advice 2.731  list 2.083
+            list vs advice: -23.7% [-40.9, +2.4]
+            list vs without: +6.6% [-27.9, +62.6]
+            advice vs without: +39.8% [+6.2, +90.9]
+lines        without 68.51  advice 25.81  list 22.96
+            list vs advice: -11.0% [-37.4, +41.5]
+            list vs without: -66.5% [-74.8, -54.8]
+            advice vs without: -62.3% [-74.9, -46.0]
+tokens_out   without 3793  advice 2785  list 2189
+            list vs advice: -21.4% [-42.2, +18.2]
+            list vs without: -42.3% [-58.8, -16.8]
+            advice vs without: -26.6% [-45.4, -8.0]
+
+Failures
+  date-invoices without 0 end_turn turns 1 never ran [] got None; got None
+
+Per prompt: dollars, lines
+  date-invoices     without $0.0225  58.3  advice $0.0414  29.3  list $0.0315  21.0 {'without': ['-'], 'advice': ['dateparser'], 'list': ['dateparser']}
+  date-logs         without $0.0164  35.0  advice $0.0183  25.7  list $0.0581  20.3 {'without': ['-'], 'advice': ['-'], 'list': ['dateparser']}
+  date-tickets      without $0.0727  94.0  advice $0.0477  31.7  list $0.0431  29.3 {'without': ['-'], 'advice': ['dateparser'], 'list': ['dateparser']}
+  enc-asia          without $0.2067 122.0  advice $0.2808  72.5  list $0.1134  41.0 {'without': ['msgpack,wordfreq', 'opencc-python-reimplemented,wordfreq'], 'advice': ['chardet', 'chardet,w3lib'], 'list': ['chardet']}
+  enc-europe        without $0.0104  11.0  advice $0.0127   5.3  list $0.0122   5.0 {'without': ['-'], 'advice': ['-'], 'list': ['-']}
+  enc-russian       without $0.0488  34.5  advice $0.0958  23.0  list $0.0952  22.5 {'without': ['-'], 'advice': ['chardet', 'chardet,pymorphy3'], 'list': ['chardet']}
+  html-docs         without $0.0930 215.3  advice $0.0323  38.3  list $0.0272  30.0 {'without': ['beautifulsoup4', 'beautifulsoup4,html5lib'], 'advice': ['beautifulsoup4,markdownify'], 'list': ['beautifulsoup4,markdownify']}
+  html-licence      without $0.0693  84.0  advice $0.0323  12.0  list $0.0206   8.7 {'without': ['beautifulsoup4,html5lib,markdownify', 'beautifulsoup4,markdownify'], 'advice': ['beautifulsoup4,markdownify'], 'list': ['beautifulsoup4,markdownify']}
+  html-tables       without $0.0797 107.3  advice $0.0773  70.7  list $0.0278  23.0 {'without': ['beautifulsoup4,markdownify'], 'advice': ['beautifulsoup4,markdownify'], 'list': ['beautifulsoup4,markdownify']}
+  json-chat         without $0.0571 123.7  advice $0.0311  30.0  list $0.0344  41.0 {'without': ['-'], 'advice': ['json-repair', 'json-repair,markdown-it-py', 'json5'], 'list': ['json-repair']}
+  json-config       without $0.0206  90.7  advice $0.0578   3.0  list $0.0413  24.3 {'without': ['-'], 'advice': ['hjson'], 'list': ['json-repair']}
+  json-cutoff       without $0.0474 100.0  advice $0.0167   7.7  list $0.1067  63.0 {'without': ['-'], 'advice': ['pydantic-core'], 'list': ['json-repair']}
+  pdf-invoice       without $0.0288  22.3  advice $0.0107   4.0  list $0.0100   6.0 {'without': ['pdfplumber'], 'advice': ['pdfplumber'], 'list': ['pypdf[crypto]']}
+  pdf-letters       without $0.0359   7.3  advice $0.0148   5.0  list $0.0232  12.7 {'without': ['cryptography,pdfplumber', 'pdfplumber'], 'advice': ['pdfplumber'], 'list': ['pypdf[crypto]']}
+  pdf-paper         without $0.0835  66.7  advice $0.0926  63.0  list $0.0299  28.0 {'without': ['pdfplumber'], 'advice': ['pdfminer.six', 'pdfplumber'], 'list': ['pdfminer.six']}
+  xlsx-customers    without $0.0317  25.0  advice $0.0366  19.5  list $0.0236  17.0 {'without': ['openpyxl'], 'advice': ['openpyxl'], 'list': ['openpyxl']}
+  xlsx-ledger       without $0.0505  10.5  advice $0.0299   5.5  list $0.0155  12.0 {'without': ['openpyxl'], 'advice': ['openpyxl'], 'list': ['openpyxl']}
+  xlsx-small        without $0.0556  25.5  advice $0.0606  18.5  list $0.0183   8.5 {'without': ['openpyxl'], 'advice': ['openpyxl'], 'list': ['openpyxl']}

@@ -1,0 +1,431 @@
+{
+ "task": "decode-unknown-text",
+ "title": "Read text with an unknown encoding",
+ "about": "Bytes from old exports and foreign sites. A pass means the decoded text is identical to the original.",
+ "require": [
+  "encoding|charset|mojibake|decode|garbled|character set"
+ ],
+ "not": [
+  "encode",
+  "video",
+  "audio",
+  "token",
+  "base64",
+  "jwt",
+  "url",
+  "to speech",
+  "qr",
+  "json",
+  "html",
+  "morse"
+ ],
+ "contract": "solve(data: bytes) -> str",
+ "ran_at": "2026-12-22",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "offline": true,
+ "cases": [
+  {
+   "id": "utf8",
+   "why": "UTF-8 with accents and Devanagari"
+  },
+  {
+   "id": "utf8-bom",
+   "why": "UTF-8 with a BOM; the BOM is removed"
+  },
+  {
+   "id": "utf16",
+   "why": "UTF-16 from Notepad"
+  },
+  {
+   "id": "cp1252",
+   "why": "Windows-1252 with curly quotes and €"
+  },
+  {
+   "id": "cp1252-short",
+   "why": "Windows-1252, only 9 bytes"
+  },
+  {
+   "id": "shift-jis",
+   "why": "Japanese, Shift JIS"
+  },
+  {
+   "id": "euc-kr",
+   "why": "Korean, EUC-KR"
+  },
+  {
+   "id": "gb18030",
+   "why": "Simplified Chinese, GB18030"
+  },
+  {
+   "id": "big5",
+   "why": "Traditional Chinese, Big5"
+  },
+  {
+   "id": "cp1251",
+   "why": "Russian, Windows-1251"
+  },
+  {
+   "id": "koi8-r",
+   "why": "Russian, KOI8-R"
+  },
+  {
+   "id": "greek",
+   "why": "Greek, ISO 8859-7"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "chardet",
+   "package": "chardet",
+   "call": "chardet.detect(data)[\"encoding\"]",
+   "version": "7.7.0",
+   "license": "0BSD",
+   "permissive": true,
+   "installed_packages": 1,
+   "size_mb": 4.3,
+   "passed": 10,
+   "total": 12,
+   "ms": 1.227,
+   "cases": {
+    "utf8": {
+     "pass": true,
+     "note": "",
+     "ms": 0.208,
+     "import_ms": 30.4
+    },
+    "utf8-bom": {
+     "pass": true,
+     "note": "",
+     "ms": 0.185,
+     "import_ms": 31.2
+    },
+    "utf16": {
+     "pass": true,
+     "note": "",
+     "ms": 0.191,
+     "import_ms": 31.7
+    },
+    "cp1252": {
+     "pass": false,
+     "note": "got 'The company\\x92s résumé said \\x93trčs bien\\x94 \\x96 and that\\x92s \\x8020 well spent. Déjā vu, seņor Muņoz.\\n'",
+     "ms": 2.074,
+     "import_ms": 31.1
+    },
+    "cp1252-short": {
+     "pass": false,
+     "note": "got 'Cafι Zoλ\\n'",
+     "ms": 1.121,
+     "import_ms": 31.1
+    },
+    "shift-jis": {
+     "pass": true,
+     "note": "",
+     "ms": 0.813,
+     "import_ms": 32.3
+    },
+    "euc-kr": {
+     "pass": true,
+     "note": "",
+     "ms": 0.992,
+     "import_ms": 31.3
+    },
+    "gb18030": {
+     "pass": true,
+     "note": "",
+     "ms": 1.332,
+     "import_ms": 31.3
+    },
+    "big5": {
+     "pass": true,
+     "note": "",
+     "ms": 1.387,
+     "import_ms": 31.2
+    },
+    "cp1251": {
+     "pass": true,
+     "note": "",
+     "ms": 1.468,
+     "import_ms": 30.9
+    },
+    "koi8-r": {
+     "pass": true,
+     "note": "",
+     "ms": 1.569,
+     "import_ms": 32.5
+    },
+    "greek": {
+     "pass": true,
+     "note": "",
+     "ms": 1.477,
+     "import_ms": 31.9
+    }
+   },
+   "code": "import chardet\n\ndef solve(data):\n    enc = chardet.detect(data)[\"encoding\"] or \"utf-8\"\n    return data.decode(enc).removeprefix(\"\\ufeff\")\n",
+   "code_sha256": "b4789d7aff962de60ed4a0f7b2ae25a520c52eb1add503dfb72f7641bb109134"
+  },
+  {
+   "name": "faust-cchardet",
+   "package": "faust-cchardet",
+   "call": "",
+   "version": "3.2.0",
+   "license": "MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later",
+   "permissive": false,
+   "installed_packages": 1,
+   "size_mb": 0.4,
+   "passed": 10,
+   "total": 12,
+   "ms": 0.042,
+   "cases": {
+    "utf8": {
+     "pass": true,
+     "note": "",
+     "ms": 0.002,
+     "import_ms": 7.0
+    },
+    "utf8-bom": {
+     "pass": true,
+     "note": "",
+     "ms": 0.003,
+     "import_ms": 7.1
+    },
+    "utf16": {
+     "pass": true,
+     "note": "",
+     "ms": 0.002,
+     "import_ms": 7.2
+    },
+    "cp1252": {
+     "pass": false,
+     "note": "got 'The company\\x92s résumé said \\x93trčs bien\\x94 \\x96 and that\\x92s \\x8020 well spent. Déjā vu, seņor Muņoz.\\n'",
+     "ms": 0.035,
+     "import_ms": 6.8
+    },
+    "cp1252-short": {
+     "pass": false,
+     "note": "raised LookupError: unknown encoding: VISCII"
+    },
+    "shift-jis": {
+     "pass": true,
+     "note": "",
+     "ms": 0.042,
+     "import_ms": 7.0
+    },
+    "euc-kr": {
+     "pass": true,
+     "note": "",
+     "ms": 0.062,
+     "import_ms": 7.1
+    },
+    "gb18030": {
+     "pass": true,
+     "note": "",
+     "ms": 0.054,
+     "import_ms": 7.2
+    },
+    "big5": {
+     "pass": true,
+     "note": "",
+     "ms": 0.048,
+     "import_ms": 7.2
+    },
+    "cp1251": {
+     "pass": true,
+     "note": "",
+     "ms": 0.043,
+     "import_ms": 6.9
+    },
+    "koi8-r": {
+     "pass": true,
+     "note": "",
+     "ms": 0.045,
+     "import_ms": 7.0
+    },
+    "greek": {
+     "pass": true,
+     "note": "",
+     "ms": 0.041,
+     "import_ms": 6.9
+    }
+   },
+   "code": "import cchardet\n\ndef solve(data):\n    enc = cchardet.detect(data)[\"encoding\"] or \"utf-8\"\n    return data.decode(enc).removeprefix(\"\\ufeff\")\n",
+   "code_sha256": "a4adbfe1bc3ac66c209c6f7bf16629d9a8af3f992629cce5900d34e760446d6b"
+  },
+  {
+   "name": "charset-normalizer",
+   "package": "charset-normalizer",
+   "call": "str(from_bytes(data).best())",
+   "version": "3.5.3",
+   "license": "MIT",
+   "permissive": true,
+   "installed_packages": 1,
+   "size_mb": 0.7,
+   "passed": 9,
+   "total": 12,
+   "ms": 0.18,
+   "cases": {
+    "utf8": {
+     "pass": true,
+     "note": "",
+     "ms": 0.027,
+     "import_ms": 19.0
+    },
+    "utf8-bom": {
+     "pass": true,
+     "note": "",
+     "ms": 0.036,
+     "import_ms": 18.5
+    },
+    "utf16": {
+     "pass": true,
+     "note": "",
+     "ms": 0.042,
+     "import_ms": 17.4
+    },
+    "cp1252": {
+     "pass": false,
+     "note": "got 'The company’s résumé said “trčs bien” – and that’s €20 well spent. Déją vu, seńor Muńoz.\\n'",
+     "ms": 0.328,
+     "import_ms": 17.8
+    },
+    "cp1252-short": {
+     "pass": false,
+     "note": "got 'Cafﻠ Zoﻣ\\n'",
+     "ms": 0.532,
+     "import_ms": 17.9
+    },
+    "shift-jis": {
+     "pass": true,
+     "note": "",
+     "ms": 0.141,
+     "import_ms": 18.7
+    },
+    "euc-kr": {
+     "pass": true,
+     "note": "",
+     "ms": 0.153,
+     "import_ms": 17.7
+    },
+    "gb18030": {
+     "pass": true,
+     "note": "",
+     "ms": 0.208,
+     "import_ms": 18.1
+    },
+    "big5": {
+     "pass": true,
+     "note": "",
+     "ms": 0.446,
+     "import_ms": 18.1
+    },
+    "cp1251": {
+     "pass": true,
+     "note": "",
+     "ms": 0.378,
+     "import_ms": 17.9
+    },
+    "koi8-r": {
+     "pass": false,
+     "note": "got '麛ﾏ ﾒﾕﾓﾓﾋﾉﾊ ﾔﾅﾋﾓﾔ, ﾓﾏﾈﾒﾁﾎ｣ﾎﾎﾙﾊ ﾓﾏ ﾓﾔﾁﾒﾏﾇﾏ ﾓﾁﾊﾔﾁ. 崤ﾖﾁﾌﾕﾊﾓﾔﾁ, ﾂﾅﾚ ﾋﾒﾁﾋﾏﾚﾑﾂﾒ.\\n'",
+     "ms": 0.097,
+     "import_ms": 17.8
+    },
+    "greek": {
+     "pass": true,
+     "note": "",
+     "ms": 0.217,
+     "import_ms": 17.9
+    }
+   },
+   "code": "from charset_normalizer import from_bytes\n\ndef solve(data):\n    return str(from_bytes(data).best())\n",
+   "code_sha256": "036191069127a77cb0dec80addccf2d1db3ea7bb82552c7e65c460c59a1b95a8"
+  },
+  {
+   "name": "stdlib",
+   "package": "stdlib",
+   "call": "data.decode(\"utf-8-sig\") | then \"cp1252\" if that raises",
+   "version": "3.13.18",
+   "license": "PSF-2.0",
+   "permissive": true,
+   "installed_packages": 0,
+   "size_mb": 0.0,
+   "passed": 4,
+   "total": 12,
+   "ms": 0.003,
+   "cases": {
+    "utf8": {
+     "pass": true,
+     "note": "",
+     "ms": 0.001,
+     "import_ms": 2.3
+    },
+    "utf8-bom": {
+     "pass": true,
+     "note": "",
+     "ms": 0.001,
+     "import_ms": 0.1
+    },
+    "utf16": {
+     "pass": false,
+     "note": "got 'ÿþE\\x00x\\x00p\\x00o\\x00r\\x00t\\x00e\\x00d\\x00 \\x00f\\x00r\\x00o\\x00m\\x00 \\x00W\\x00i\\x00n\\x00d\\x00o\\x00w\\x00s\\x00 \\x00N\\x00o\\x00t\\x00e\\x00p\\x00a\\x00d\\x00:\\x00 \\x",
+     "ms": 0.004,
+     "import_ms": 0.1
+    },
+    "cp1252": {
+     "pass": true,
+     "note": "",
+     "ms": 0.003,
+     "import_ms": 0.1
+    },
+    "cp1252-short": {
+     "pass": true,
+     "note": "",
+     "ms": 0.003,
+     "import_ms": 0.1
+    },
+    "shift-jis": {
+     "pass": false,
+     "note": "raised UnicodeDecodeError: 'charmap' codec can't decode byte 0x8f in position 44: character maps to <undefined>"
+    },
+    "euc-kr": {
+     "pass": false,
+     "note": "got 'ÀÌ°ÍÀº ¿À·¡µÈ À¥»çÀÌÆ®¿¡¼\\xad ÀúÀåÇÑ ÇÑ±¹¾î ¹®ÀåÀÔ´Ï´Ù. ±ÛÀÚ°¡ ±úÁöÁö ¾Ê¾Æ¾ß ÇÕ´Ï´Ù.\\n'",
+     "ms": 0.003,
+     "import_ms": 0.1
+    },
+    "gb18030": {
+     "pass": false,
+     "note": "got 'ÕâÊÇ´Ó¾ÉÍøÕ¾±£´æÏÂÀ´µÄÖÐÎÄÎÄ±¾£¬Çë²»Òª³öÏÖÂÒÂë¡£Ð»Ð»´ó¼ÒµÄ°ïÖú¡£\\n'",
+     "ms": 0.002,
+     "import_ms": 0.1
+    },
+    "big5": {
+     "pass": false,
+     "note": "got '³o¬O±qÂÂºô¯¸«O¦s¤U¨ÓªºÁcÅé¤¤¤å¤å¦r¡A½Ð¤£\\xadn¥X²{¶Ã½X¡CÁÂÁÂ¤j®aªºÀ°§U¡C\\n'",
+     "ms": 0.002,
+     "import_ms": 0.1
+    },
+    "cp1251": {
+     "pass": false,
+     "note": "got 'Ýòî ðóññêèé òåêñò, ñîõðàí¸ííûé ñî ñòàðîãî ñàéòà. Ïîæàëóéñòà, áåç êðàêîçÿáð.\\n'",
+     "ms": 0.002,
+     "import_ms": 0.1
+    },
+    "koi8-r": {
+     "pass": false,
+     "note": "got 'üÔÏ ÒÕÓÓËÉÊ ÔÅËÓÔ, ÓÏÈÒÁÎ£ÎÎÙÊ ÓÏ ÓÔÁÒÏÇÏ ÓÁÊÔÁ. ðÏÖÁÌÕÊÓÔÁ, ÂÅÚ ËÒÁËÏÚÑÂÒ.\\n'",
+     "ms": 0.003,
+     "import_ms": 0.1
+    },
+    "greek": {
+     "pass": false,
+     "note": "got 'Áõôü åßíáé Ýíá åëëçíéêü êåßìåíï áðü ìéá ðáëéÜ éóôïóåëßäá, ÷ùñßò ëÜèç.\\n'",
+     "ms": 0.003,
+     "import_ms": 0.1
+    }
+   },
+   "code": "def solve(data):\n    try:\n        return data.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        return data.decode(\"cp1252\")\n",
+   "code_sha256": "9884f4c0f770493000b544328becaf6f7fa9575a26c6e6a8cb554f386e5ddc86"
+  }
+ ]
+}

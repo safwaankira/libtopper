@@ -1,0 +1,505 @@
+{
+ "task": "parse-dates",
+ "title": "Parse dates in mixed formats",
+ "about": "Dates typed by people and systems. Day comes first when a date is ambiguous. Nonsense must be refused, not guessed.",
+ "require": [
+  "date|timestamp",
+  "pars|read|understand|natural|human|mixed|recogni|different formats|free.?form|from (text|string)|string to"
+ ],
+ "not": [
+  "xlsx",
+  "excel",
+  "spreadsheet",
+  "workbook",
+  "format (a|an|the|as|to)\\b",
+  "generate",
+  "picker",
+  "calendar",
+  "recurring",
+  "cron",
+  "schedule",
+  "holiday"
+ ],
+ "contract": "solve(text: str) -> datetime (or None / an exception when it is not a date)",
+ "ran_at": "2026-12-22",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "offline": true,
+ "cases": [
+  {
+   "id": "iso-z",
+   "why": "ISO timestamp in UTC"
+  },
+  {
+   "id": "iso-offset",
+   "why": "ISO with a +05:30 offset kept"
+  },
+  {
+   "id": "iso-date",
+   "why": "Plain ISO date is not flipped by day-first"
+  },
+  {
+   "id": "email-header",
+   "why": "Email header date (RFC 2822)"
+  },
+  {
+   "id": "us-long",
+   "why": "Month name with a 12-hour time"
+  },
+  {
+   "id": "day-first",
+   "why": "03/04/2026 is 3 April when day comes first"
+  },
+  {
+   "id": "ordinal",
+   "why": "22nd December 2026"
+  },
+  {
+   "id": "french",
+   "why": "A French date"
+  },
+  {
+   "id": "hindi",
+   "why": "A Hindi date"
+  },
+  {
+   "id": "unix",
+   "why": "A Unix timestamp in seconds"
+  },
+  {
+   "id": "feb-30",
+   "why": "30 February is refused"
+  },
+  {
+   "id": "garbage",
+   "why": "Text that is not a date is refused"
+  },
+  {
+   "id": "version",
+   "why": "A version number is not a date"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "dateparser",
+   "package": "dateparser",
+   "call": "dateparser.parse(text, settings={\"DATE_ORDER\": \"DMY\"}) | use \"YMD\" for ISO dates, which DMY would flip",
+   "version": "1.5.1",
+   "license": "BSD-3-Clause",
+   "permissive": true,
+   "installed_packages": 6,
+   "size_mb": 6.6,
+   "passed": 13,
+   "total": 13,
+   "ms": 2.661,
+   "cases": {
+    "iso-z": {
+     "pass": true,
+     "note": "",
+     "ms": 2.747,
+     "import_ms": 73.7
+    },
+    "iso-offset": {
+     "pass": true,
+     "note": "",
+     "ms": 2.661,
+     "import_ms": 70.8
+    },
+    "iso-date": {
+     "pass": true,
+     "note": "",
+     "ms": 1.441,
+     "import_ms": 69.4
+    },
+    "email-header": {
+     "pass": true,
+     "note": "",
+     "ms": 2.947,
+     "import_ms": 76.7
+    },
+    "us-long": {
+     "pass": true,
+     "note": "",
+     "ms": 1.903,
+     "import_ms": 70.2
+    },
+    "day-first": {
+     "pass": true,
+     "note": "",
+     "ms": 1.03,
+     "import_ms": 68.9
+    },
+    "ordinal": {
+     "pass": true,
+     "note": "",
+     "ms": 0.962,
+     "import_ms": 50.5
+    },
+    "french": {
+     "pass": true,
+     "note": "",
+     "ms": 1.9,
+     "import_ms": 67.0
+    },
+    "hindi": {
+     "pass": true,
+     "note": "",
+     "ms": 6.548,
+     "import_ms": 67.1
+    },
+    "unix": {
+     "pass": true,
+     "note": "",
+     "ms": 0.423,
+     "import_ms": 50.9
+    },
+    "feb-30": {
+     "pass": true,
+     "note": "",
+     "ms": 2.948,
+     "import_ms": 66.5
+    },
+    "garbage": {
+     "pass": true,
+     "note": "",
+     "ms": 8.968,
+     "import_ms": 69.3
+    },
+    "version": {
+     "pass": true,
+     "note": "",
+     "ms": 15.121,
+     "import_ms": 46.3
+    }
+   },
+   "code": "import re\nimport dateparser\n\ndef solve(text):\n    settings = {\"DATE_ORDER\": \"DMY\"}\n    if re.match(r\"\\d{4}-\\d{2}-\\d{2}\", text):\n        settings[\"DATE_ORDER\"] = \"YMD\"        # DMY would flip ISO dates\n    if text.isdigit():                        # Unix timestamps come back naive otherwise\n        settings.update(TIMEZONE=\"UTC\", TO_TIMEZONE=\"UTC\", RETURN_AS_TIMEZONE_AWARE=True)\n    return dateparser.parse(text, settings=settings)\n",
+   "code_sha256": "3242f809eb0e08c9599540dbb16d7252dea1d75b136c9f1fc054f9f95e3fb4c3"
+  },
+  {
+   "name": "arrow",
+   "package": "arrow",
+   "call": "",
+   "version": "1.4.0",
+   "license": "Apache Software License",
+   "permissive": true,
+   "installed_packages": 3,
+   "size_mb": 1.2,
+   "passed": 11,
+   "total": 13,
+   "ms": 0.062,
+   "cases": {
+    "iso-z": {
+     "pass": true,
+     "note": "",
+     "ms": 0.041,
+     "import_ms": 29.5
+    },
+    "iso-offset": {
+     "pass": true,
+     "note": "",
+     "ms": 0.043,
+     "import_ms": 30.1
+    },
+    "iso-date": {
+     "pass": true,
+     "note": "",
+     "ms": 0.027,
+     "import_ms": 29.7
+    },
+    "email-header": {
+     "pass": true,
+     "note": "",
+     "ms": 0.068,
+     "import_ms": 35.0
+    },
+    "us-long": {
+     "pass": true,
+     "note": "",
+     "ms": 0.057,
+     "import_ms": 32.5
+    },
+    "day-first": {
+     "pass": true,
+     "note": "",
+     "ms": 0.171,
+     "import_ms": 28.9
+    },
+    "ordinal": {
+     "pass": true,
+     "note": "",
+     "ms": 0.07,
+     "import_ms": 29.6
+    },
+    "french": {
+     "pass": false,
+     "note": "raised ParserError: Could not match input '22 décembre 2026' to any of the following formats: ddd, D MMM YYYY HH:mm:ss Z, MMM D, YYYY h:mm A, DD/MM/YYYY, Do MMMM YYYY, D MMMM YYYY, X."
+    },
+    "hindi": {
+     "pass": false,
+     "note": "raised ParserError: Could not match input '22 दिसंबर 2026' to any of the following formats: ddd, D MMM YYYY HH:mm:ss Z, MMM D, YYYY h:mm A, DD/MM/YYYY, Do MMMM YYYY, D MMMM YYYY, X."
+    },
+    "unix": {
+     "pass": true,
+     "note": "",
+     "ms": 0.225,
+     "import_ms": 40.9
+    },
+    "feb-30": {
+     "pass": true,
+     "note": "rejected it: ParserError: Could not match input '2026-02-30' to any of the following formats: ddd, D MMM YYYY HH:mm:ss Z, MMM D, YYYY h:mm A, DD/MM/YYYY, Do MMMM YYYY, D MMMM YYYY, X."
+    },
+    "garbage": {
+     "pass": true,
+     "note": "rejected it: ParserError: Could not match input 'ship the parser' to any of the following formats: ddd, D MMM YYYY HH:mm:ss Z, MMM D, YYYY h:mm A, DD/MM/YYYY, Do MMMM YYYY, D MMMM YYYY, X."
+    },
+    "version": {
+     "pass": true,
+     "note": "rejected it: ParserError: Could not match input 'v3.11.2' to any of the following formats: ddd, D MMM YYYY HH:mm:ss Z, MMM D, YYYY h:mm A, DD/MM/YYYY, Do MMMM YYYY, D MMMM YYYY, X."
+    }
+   },
+   "code": "import arrow\n\nFORMATS = [\n    \"ddd, D MMM YYYY HH:mm:ss Z\", \"MMM D, YYYY h:mm A\", \"DD/MM/YYYY\",\n    \"Do MMMM YYYY\", \"D MMMM YYYY\", \"X\",\n]\n\ndef solve(text):\n    try:\n        return arrow.get(text).datetime\n    except (arrow.ParserError, ValueError):\n        return arrow.get(text, FORMATS).datetime\n",
+   "code_sha256": "61142d4b5cc38b14a65a8488b142230f8a1debd549ac1e2f6e3e586e23cdcf3b"
+  },
+  {
+   "name": "python-dateutil",
+   "package": "python-dateutil",
+   "call": "",
+   "version": "4.0.0",
+   "license": "BSD-3-Clause",
+   "permissive": true,
+   "installed_packages": 2,
+   "size_mb": 0.9,
+   "passed": 10,
+   "total": 13,
+   "ms": 0.039,
+   "cases": {
+    "iso-z": {
+     "pass": true,
+     "note": "",
+     "ms": 0.052,
+     "import_ms": 25.4
+    },
+    "iso-offset": {
+     "pass": true,
+     "note": "",
+     "ms": 0.039,
+     "import_ms": 25.2
+    },
+    "iso-date": {
+     "pass": true,
+     "note": "",
+     "ms": 0.027,
+     "import_ms": 25.2
+    },
+    "email-header": {
+     "pass": true,
+     "note": "",
+     "ms": 0.054,
+     "import_ms": 25.5
+    },
+    "us-long": {
+     "pass": true,
+     "note": "",
+     "ms": 0.052,
+     "import_ms": 26.3
+    },
+    "day-first": {
+     "pass": true,
+     "note": "",
+     "ms": 0.024,
+     "import_ms": 25.6
+    },
+    "ordinal": {
+     "pass": true,
+     "note": "",
+     "ms": 0.039,
+     "import_ms": 31.1
+    },
+    "french": {
+     "pass": false,
+     "note": "raised ParserError: Unknown string format: 22 décembre 2026"
+    },
+    "hindi": {
+     "pass": false,
+     "note": "raised ParserError: Unknown string format: 22 दिसंबर 2026"
+    },
+    "unix": {
+     "pass": false,
+     "note": "raised ParserError: year 1797933900 is out of range: 1797933900"
+    },
+    "feb-30": {
+     "pass": true,
+     "note": "rejected it: ParserError: day is out of range for month: 2026-02-30"
+    },
+    "garbage": {
+     "pass": true,
+     "note": "rejected it: ParserError: Unknown string format: ship the parser"
+    },
+    "version": {
+     "pass": true,
+     "note": "rejected it: ParserError: Unknown string format: v3.11.2"
+    }
+   },
+   "code": "import re\nfrom dateutil import parser\n\ndef solve(text):\n    # dayfirst also flips YYYY-MM-DD in dateutil, so switch it off for ISO input\n    iso = re.match(r\"\\d{4}-\\d{2}-\\d{2}\", text)\n    return parser.parse(text, dayfirst=not iso)\n",
+   "code_sha256": "fb6e399390af9d0a03d61fba7ed282ae7e093471cfc34d6c6ce9057808569798"
+  },
+  {
+   "name": "pendulum",
+   "package": "pendulum",
+   "call": "",
+   "version": "3.3.0",
+   "license": "MIT License",
+   "permissive": true,
+   "installed_packages": 3,
+   "size_mb": 1.8,
+   "passed": 10,
+   "total": 13,
+   "ms": 0.045,
+   "cases": {
+    "iso-z": {
+     "pass": true,
+     "note": "",
+     "ms": 0.008,
+     "import_ms": 33.4
+    },
+    "iso-offset": {
+     "pass": true,
+     "note": "",
+     "ms": 0.009,
+     "import_ms": 30.1
+    },
+    "iso-date": {
+     "pass": true,
+     "note": "",
+     "ms": 0.008,
+     "import_ms": 35.4
+    },
+    "email-header": {
+     "pass": true,
+     "note": "",
+     "ms": 0.067,
+     "import_ms": 33.6
+    },
+    "us-long": {
+     "pass": true,
+     "note": "",
+     "ms": 0.057,
+     "import_ms": 36.7
+    },
+    "day-first": {
+     "pass": true,
+     "note": "",
+     "ms": 0.055,
+     "import_ms": 46.8
+    },
+    "ordinal": {
+     "pass": true,
+     "note": "",
+     "ms": 0.045,
+     "import_ms": 39.9
+    },
+    "french": {
+     "pass": false,
+     "note": "raised ParserError: Invalid date string: 22 décembre 2026"
+    },
+    "hindi": {
+     "pass": false,
+     "note": "raised ParserError: Invalid date string: 22 दिसंबर 2026"
+    },
+    "unix": {
+     "pass": false,
+     "note": "raised ParserError: Invalid date string: 1797933900"
+    },
+    "feb-30": {
+     "pass": true,
+     "note": "rejected it: ParserError: Invalid date string: 2026-02-30"
+    },
+    "garbage": {
+     "pass": true,
+     "note": "rejected it: ParserError: Invalid date string: ship the parser"
+    },
+    "version": {
+     "pass": true,
+     "note": "rejected it: ParserError: Invalid date string: v3.11.2"
+    }
+   },
+   "code": "import pendulum\n\ndef solve(text):\n    return pendulum.parse(text, strict=False, day_first=True)\n",
+   "code_sha256": "467dafeb0ac0fbbefdbb1200c3f6ceb0cdb37bfcbe1a3d7497e25526588bac1d"
+  },
+  {
+   "name": "stdlib",
+   "package": "stdlib",
+   "call": "",
+   "version": "3.13.18",
+   "license": "PSF-2.0",
+   "permissive": true,
+   "installed_packages": 0,
+   "size_mb": 0.0,
+   "passed": 6,
+   "total": 13,
+   "ms": 0.001,
+   "cases": {
+    "iso-z": {
+     "pass": true,
+     "note": "",
+     "ms": 0.001,
+     "import_ms": 0.6
+    },
+    "iso-offset": {
+     "pass": true,
+     "note": "",
+     "ms": 0.001,
+     "import_ms": 0.6
+    },
+    "iso-date": {
+     "pass": true,
+     "note": "",
+     "ms": 0.0,
+     "import_ms": 0.7
+    },
+    "email-header": {
+     "pass": false,
+     "note": "raised ValueError: Invalid isoformat string: 'Tue, 22 Dec 2026 10:05:00 +0000'"
+    },
+    "us-long": {
+     "pass": false,
+     "note": "raised ValueError: Invalid isoformat string: 'Dec 22, 2026 10:05 PM'"
+    },
+    "day-first": {
+     "pass": false,
+     "note": "raised ValueError: Invalid isoformat string: '03/04/2026'"
+    },
+    "ordinal": {
+     "pass": false,
+     "note": "raised ValueError: Invalid isoformat string: '22nd December 2026'"
+    },
+    "french": {
+     "pass": false,
+     "note": "raised ValueError: Invalid isoformat string: '22 décembre 2026'"
+    },
+    "hindi": {
+     "pass": false,
+     "note": "raised ValueError: Invalid isoformat string: '22 दिसंबर 2026'"
+    },
+    "unix": {
+     "pass": false,
+     "note": "raised ValueError: Invalid isoformat string: '1797933900'"
+    },
+    "feb-30": {
+     "pass": true,
+     "note": "rejected it: ValueError: day is out of range for month"
+    },
+    "garbage": {
+     "pass": true,
+     "note": "rejected it: ValueError: Invalid isoformat string: 'ship the parser'"
+    },
+    "version": {
+     "pass": true,
+     "note": "rejected it: ValueError: Invalid isoformat string: 'v3.11.2'"
+    }
+   },
+   "code": "from datetime import datetime\n\ndef solve(text):\n    return datetime.fromisoformat(text)\n",
+   "code_sha256": "8189621eb5a3fb9e4907cff26c73ee59ab0d4df9d83a4c076a681d50d4df2126"
+  }
+ ]
+}

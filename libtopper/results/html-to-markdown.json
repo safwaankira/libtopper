@@ -1,0 +1,371 @@
+{
+ "task": "html-to-markdown",
+ "title": "Convert a whole HTML page to Markdown",
+ "about": "Turning a web page into Markdown an LLM can read, without losing tables or code.",
+ "require": [
+  "html|web ?page|web ?site",
+  "markdown|\\bmd\\b"
+ ],
+ "not": [
+  "article text",
+  "main (article|content|text)",
+  "boilerplate",
+  "readab",
+  "without (the )?(menu|nav|ads)",
+  "markdown (in)?to html",
+  "to pdf",
+  "to docx",
+  "render",
+  "template",
+  "selector",
+  "sanitize",
+  "minify",
+  "generate"
+ ],
+ "contract": "solve(html: str) -> Markdown string",
+ "ran_at": "2026-12-22",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "offline": true,
+ "cases": [
+  {
+   "id": "headings",
+   "why": "Heading levels are kept"
+  },
+  {
+   "id": "links",
+   "why": "Links keep their address"
+  },
+  {
+   "id": "nested-list",
+   "why": "Nested bullets stay nested"
+  },
+  {
+   "id": "ordered-list",
+   "why": "Numbered steps keep their numbers"
+  },
+  {
+   "id": "table",
+   "why": "A table becomes a pipe table"
+  },
+  {
+   "id": "code-block",
+   "why": "Code is fenced with its indentation"
+  },
+  {
+   "id": "code-lang",
+   "why": "The code fence names the language"
+  },
+  {
+   "id": "inline",
+   "why": "Bold and inline code"
+  },
+  {
+   "id": "scripts",
+   "why": "Script and style text is dropped"
+  },
+  {
+   "id": "entities",
+   "why": "&amp; &lt; and nbsp decode"
+  },
+  {
+   "id": "long-line",
+   "why": "Long paragraphs are not hard-wrapped"
+  },
+  {
+   "id": "whole-page",
+   "why": "Menus and footers are kept, not stripped as clutter"
+  },
+  {
+   "id": "image",
+   "why": "Images keep alt text and source"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "markdownify",
+   "package": "markdownify",
+   "call": "MarkdownConverter(heading_style=\"ATX\").convert_soup(soup) | after removing script and style tags with beautifulsoup4",
+   "version": "1.2.4",
+   "license": "MIT License",
+   "permissive": true,
+   "installed_packages": 4,
+   "size_mb": 0.9,
+   "passed": 13,
+   "total": 13,
+   "ms": 0.425,
+   "cases": {
+    "headings": {
+     "pass": true,
+     "note": "",
+     "ms": 0.385,
+     "import_ms": 60.1
+    },
+    "links": {
+     "pass": true,
+     "note": "",
+     "ms": 0.432,
+     "import_ms": 60.9
+    },
+    "nested-list": {
+     "pass": true,
+     "note": "",
+     "ms": 0.425,
+     "import_ms": 57.9
+    },
+    "ordered-list": {
+     "pass": true,
+     "note": "",
+     "ms": 0.38,
+     "import_ms": 57.6
+    },
+    "table": {
+     "pass": true,
+     "note": "",
+     "ms": 0.558,
+     "import_ms": 57.2
+    },
+    "code-block": {
+     "pass": true,
+     "note": "",
+     "ms": 0.367,
+     "import_ms": 57.9
+    },
+    "code-lang": {
+     "pass": true,
+     "note": "",
+     "ms": 0.372,
+     "import_ms": 56.8
+    },
+    "inline": {
+     "pass": true,
+     "note": "",
+     "ms": 0.428,
+     "import_ms": 57.0
+    },
+    "scripts": {
+     "pass": true,
+     "note": "",
+     "ms": 0.398,
+     "import_ms": 56.7
+    },
+    "entities": {
+     "pass": true,
+     "note": "",
+     "ms": 0.319,
+     "import_ms": 56.8
+    },
+    "long-line": {
+     "pass": true,
+     "note": "",
+     "ms": 0.523,
+     "import_ms": 85.6
+    },
+    "whole-page": {
+     "pass": true,
+     "note": "",
+     "ms": 0.546,
+     "import_ms": 91.2
+    },
+    "image": {
+     "pass": true,
+     "note": "",
+     "ms": 0.611,
+     "import_ms": 89.2
+    }
+   },
+   "code": "from bs4 import BeautifulSoup\nfrom markdownify import MarkdownConverter\n\ndef language(el):\n    code = el.find(\"code\")\n    classes = (code.get(\"class\") if code else None) or el.get(\"class\") or []\n    return next((c[9:] for c in classes if c.startswith(\"language-\")), \"\")\n\ndef solve(html):\n    soup = BeautifulSoup(html, \"html.parser\")\n    for tag in soup([\"script\", \"style\", \"noscript\", \"template\"]):\n        tag.decompose()       # markdownify's strip= keeps the script text\n    return MarkdownConverter(heading_style=\"ATX\", code_language_callback=language).convert_soup(soup)\n",
+   "code_sha256": "ba09ad2b00773f6edc5283218de662c33e5e020eaa71e2a2f6571b39e6c1eddf"
+  },
+  {
+   "name": "trafilatura",
+   "package": "trafilatura",
+   "call": "trafilatura.extract(html, output_format=\"markdown\", include_links=True, include_tables=True)",
+   "version": "2.4.0",
+   "license": "Apache-2.0",
+   "permissive": true,
+   "installed_packages": 13,
+   "size_mb": 20.9,
+   "passed": 12,
+   "total": 13,
+   "ms": 1.583,
+   "cases": {
+    "headings": {
+     "pass": true,
+     "note": "",
+     "ms": 1.158,
+     "import_ms": 163.8
+    },
+    "links": {
+     "pass": true,
+     "note": "",
+     "ms": 1.08,
+     "import_ms": 124.0
+    },
+    "nested-list": {
+     "pass": true,
+     "note": "",
+     "ms": 1.855,
+     "import_ms": 161.1
+    },
+    "ordered-list": {
+     "pass": true,
+     "note": "",
+     "ms": 1.586,
+     "import_ms": 163.6
+    },
+    "table": {
+     "pass": true,
+     "note": "",
+     "ms": 1.739,
+     "import_ms": 156.7
+    },
+    "code-block": {
+     "pass": true,
+     "note": "",
+     "ms": 1.692,
+     "import_ms": 157.0
+    },
+    "code-lang": {
+     "pass": true,
+     "note": "",
+     "ms": 1.583,
+     "import_ms": 155.6
+    },
+    "inline": {
+     "pass": true,
+     "note": "",
+     "ms": 1.765,
+     "import_ms": 179.5
+    },
+    "scripts": {
+     "pass": true,
+     "note": "",
+     "ms": 1.629,
+     "import_ms": 175.4
+    },
+    "entities": {
+     "pass": true,
+     "note": "",
+     "ms": 0.918,
+     "import_ms": 108.3
+    },
+    "long-line": {
+     "pass": true,
+     "note": "",
+     "ms": 0.66,
+     "import_ms": 108.6
+    },
+    "whole-page": {
+     "pass": false,
+     "note": "missing 'Docs menu' in '# Doc title\\n\\nFiller paragraph so the page has a normal amount of body text for extractors to work with.\\n\\nMiddle.\\n\\nFiller paragraph so the page has a normal amou'",
+     "ms": 0.929,
+     "import_ms": 112.5
+    },
+    "image": {
+     "pass": true,
+     "note": "",
+     "ms": 1.007,
+     "import_ms": 110.2
+    }
+   },
+   "code": "import trafilatura\n\ndef solve(html):\n    return trafilatura.extract(\n        html, output_format=\"markdown\", include_links=True, include_images=True,\n        include_tables=True, include_formatting=True, favor_recall=True)\n",
+   "code_sha256": "86f9c59138c692212dccff2843f70311b9dc0f2512f5d9d598eb8dde7dc43caa"
+  },
+  {
+   "name": "html2text",
+   "package": "html2text",
+   "call": "",
+   "version": "2025.4.15",
+   "license": "GPL-3.0-or-later",
+   "permissive": false,
+   "installed_packages": 1,
+   "size_mb": 0.1,
+   "passed": 12,
+   "total": 13,
+   "ms": 0.118,
+   "cases": {
+    "headings": {
+     "pass": true,
+     "note": "",
+     "ms": 0.14,
+     "import_ms": 9.8
+    },
+    "links": {
+     "pass": true,
+     "note": "",
+     "ms": 0.116,
+     "import_ms": 9.8
+    },
+    "nested-list": {
+     "pass": true,
+     "note": "",
+     "ms": 0.175,
+     "import_ms": 10.1
+    },
+    "ordered-list": {
+     "pass": true,
+     "note": "",
+     "ms": 0.131,
+     "import_ms": 9.8
+    },
+    "table": {
+     "pass": true,
+     "note": "",
+     "ms": 0.172,
+     "import_ms": 9.8
+    },
+    "code-block": {
+     "pass": true,
+     "note": "",
+     "ms": 0.102,
+     "import_ms": 10.3
+    },
+    "code-lang": {
+     "pass": false,
+     "note": "missing '^``` ?python\\\\s*$' in '# Doc title\\n\\nFiller paragraph so the page has a normal amount of body text for extractors to work with.\\n```\\nx = 1\\n\\n```\\n\\nFiller paragraph so the page has a norma'",
+     "ms": 0.105,
+     "import_ms": 9.4
+    },
+    "inline": {
+     "pass": true,
+     "note": "",
+     "ms": 0.116,
+     "import_ms": 9.4
+    },
+    "scripts": {
+     "pass": true,
+     "note": "",
+     "ms": 0.118,
+     "import_ms": 9.6
+    },
+    "entities": {
+     "pass": true,
+     "note": "",
+     "ms": 0.113,
+     "import_ms": 9.3
+    },
+    "long-line": {
+     "pass": true,
+     "note": "",
+     "ms": 0.101,
+     "import_ms": 9.2
+    },
+    "whole-page": {
+     "pass": true,
+     "note": "",
+     "ms": 0.131,
+     "import_ms": 9.6
+    },
+    "image": {
+     "pass": true,
+     "note": "",
+     "ms": 0.14,
+     "import_ms": 9.4
+    }
+   },
+   "code": "import html2text\n\ndef solve(html):\n    h = html2text.HTML2Text()\n    h.body_width = 0          # default hard-wraps at 79 columns\n    h.backquote_code_style = True\n    return h.handle(html)\n",
+   "code_sha256": "f63139434dd961e28bba0eb1b253528d7c402004d7b29cb30f80e512b23bcc2c"
+  }
+ ]
+}

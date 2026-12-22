@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>libtopper results</title>
+<meta name="claude:search" content="Exam results for Python libraries, laid out like a pink OMR answer sheet. Choose a job such as repairing broken JSON or reading a PDF, see which library passed which test, click a bubble to see what went wrong, and copy the code that passed. A library benchmark and comparison for coding agents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#250a19);--sheet:light-dark(#ffe9f2,#3a1129);--line:light-dark(#d81b70,#ff7db3);--ink:light-dark(#25141d,#ffeef5);--soft:light-dark(#6d4a5a,#d9a9bf);--lead:light-dark(#2b2a33,#fff3f8);--field:light-dark(#d81b70,#8f0f49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px)}p{margin:0;max-width:66ch}pre{margin:0;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top h1{font-size:clamp(34px,5vw,52px);max-width:19ch}.top p{margin-top:12px;color:var(--soft)}
+.top{padding-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tabs button{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:none;border-radius:3px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.sheet{background:var(--sheet);position:relative;padding-top:28px}
+/* OMR timing marks: one per library row, printed on the sheet's edge as on a real form */
+.row{display:grid;grid-template-columns:14px minmax(150px,210px) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row::before{content:"";width:14px;height:9px;background:var(--lead)}
+.row:first-child{border-top:1px solid var(--line)}
+.who b{display:block;font:700 20px/1.1 "Barlow Semi Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere}.who span{font-size:14px;color:var(--soft)}
+.bub{display:grid;grid-template-columns:repeat(var(--n),minmax(0,42px));gap:clamp(2px,.7vw,9px)}
+.bub button{aspect-ratio:1;border-radius:50%;border:1.6px solid var(--line);background:none;color:var(--line);font-size:13px;line-height:1;padding:0;font-weight:600}
+.bub .y{background:var(--lead);border-color:var(--lead);color:var(--sheet)}
+.bub [aria-pressed=true]{box-shadow:0 0 0 2px var(--sheet),0 0 0 5px var(--line)}
+.sc{font:700 24px/1 "Barlow Semi Condensed","Arial Narrow",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.key{margin:0 0 14px;font-size:15px;color:var(--soft)}.key i{display:inline-block;width:15px;height:15px;border-radius:50%;border:1.6px solid var(--line);vertical-align:-2px;margin:0 5px 0 0}.key i.y{background:var(--lead);border-color:var(--lead)}.key span{margin-right:18px}
+.note{margin-top:18px;min-height:78px}.note b{display:block;font-size:19px}.note p{overflow-wrap:anywhere}
+@media(max-width:640px){.row{grid-template-columns:8px minmax(0,1fr) 56px;gap:8px 10px}.row::before{width:8px}.bub{grid-column:1/-1;grid-row:2}.sc{font-size:21px}}
+</style>
+<header class="band top"><div class="in"><h1>Every library sat the same exam. These are the toppers.</h1>
+<p>Coding agents pick libraries from memory. libtopper runs them first, then gives your agent a short list of the ones that scored highest.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Exam"></div></div></header>
+<main><section class="band sheet"><div class="in"><p class="key"><span><i class="y"></i>passed</span><span><i></i>failed</span>Choose a bubble to see the question.</p>
+<div id="rows"></div><div class="note" id="note" aria-live="polite"></div></div></section>
+<style>.ans .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px)}.ans h2{overflow-wrap:anywhere}.ans p{margin-top:12px}
+.code{background:var(--sheet);padding:18px;position:relative}.code button{display:block;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:3px;font-weight:500;margin:0 0 14px}
+@media(max-width:760px){.ans .in{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band ans"><div class="in"><div id="ans"></div><div class="code"><button id="copy" type="button">Copy code</button><pre id="code" tabindex="0"></pre></div></div></section>
+<style>.use{background:var(--field);color:#fff}.use :focus-visible{outline-color:#fff}.use p{margin-top:12px}.use pre{margin-top:18px;padding:16px 0;border-block:1.5px solid #fff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.lim ul{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px}.lim li b{display:block;font-size:19px}</style>
+<section class="band use"><div class="in"><h2>Give it to your agent</h2><p>This adds a short list to your project’s AGENTS.md: the top library for each job, the call that passed, and what to use where it fails.</p>
+<pre>uvx --from /path/to/libtopper libtopper agents --write AGENTS.md</pre></div></section>
+<section class="band lim"><div class="in"><h2>What a score does and doesn’t tell you</h2><ul>
+<li><b>The code is the code that ran</b>Offline, in its own process and environment, with nothing released in the 7 days before the run.</li>
+<li><b>Small, hand-written cases</b>A full score means it handled these cases only. Sonnet later found gaps in json-repair and dateparser, which both have full marks here.</li>
+<li><b>One short adapter each</b>A better configuration can score higher. It goes in as a new entry.</li>
+<li><b>Ties are broken the same way</b>Permissive licence first, then the smaller install, then speed.</li>
+<li><b>One plain line does most of the work</b>Told only to use a known library, Claude Sonnet 5.6 went from 69 lines of code to 26. With this list it was 23. When it can run its own code, we could not show the list is better than that line.</li>
+<li><b>That line has a price</b>On six unrelated jobs, models told to use libraries added a package in 46 of 60 answers, up from 27, and were no more correct.</li></ul>
+<p style="margin-top:28px;color:var(--soft)" id="foot"></p></div></section></main>
+<script>{
+const D=/*DATA*/[];
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let t=0;
+function note(r,q){const d=D[t],c=d.candidates[r],k=d.cases[q],x=c.cases[k.id];
+ document.querySelectorAll(".bub button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==r&&b.dataset.q==q));
+ $("note").innerHTML=`<b>Question ${q+1}: ${E(k.why)}</b><p>${E(c.name)} ${x.pass?"passed.":"failed: "+E(x.note)}</p>`}
+function draw(){const d=D[t];
+ $("tabs").innerHTML=D.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i==t}">${E(x.title)}</button>`).join("");
+ $("rows").innerHTML=d.candidates.map((c,r)=>`<div class="row"><div class="who"><b>${E(c.name)}</b><span>${c.package=="stdlib"?"built into Python":c.size_mb+" MB"+(c.permissive?"":", copyleft or dual licence")}</span></div><div class="bub" style="--n:${d.cases.length}">${d.cases.map((k,q)=>{const p=c.cases[k.id].pass;return`<button type="button" class="${p?"y":""}" data-r="${r}" data-q="${q}" aria-pressed="false" aria-label="${E(c.name)}, question ${q+1}, ${p?"passed":"failed"}">${q+1}</button>`}).join("")}</div><div class="sc">${c.passed}/${c.total}</div></div>`).join("");
+ let r=0,q=-1;d.candidates.some((c,i)=>{const j=d.cases.findIndex(k=>!c.cases[k.id].pass);if(j<0)return false;r=i;q=j;return true});note(r,Math.max(q,0));
+ const w=d.candidates[0],ties=d.candidates.slice(1).filter(c=>c.passed==w.passed),miss=d.cases.filter(k=>!w.cases[k.id].pass);
+ $("ans").innerHTML=`<h2>Use ${E(w.name)}</h2><p>Tested at ${E(w.version)}. Licence: ${E(w.license)}.</p>`+(miss.length?`<p><b>It still fails:</b> ${E(miss.map(k=>k.why).join("; "))}.</p>`:`<p>It passed all ${w.total} questions.</p>`)+(ties.length?`<p>${ties.map(c=>{const f=d.cases.filter(k=>!c.cases[k.id].pass);return `${E(c.name)} ties with it`+(f.length?` but fails: ${E(f.map(k=>k.why).join("; "))}.`:" with a larger install or a stricter licence.")}).join(" ")}</p>`:"");
+ $("code").textContent=w.code;$("copy").textContent="Copy code"}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){t=+b.dataset.t;draw();$("tabs").children[t].focus()}};
+$("rows").onclick=e=>{const b=e.target.closest("button");if(b)note(+b.dataset.r,+b.dataset.q)};
+$("copy").onclick=()=>navigator.clipboard.writeText($("code").textContent).then(()=>$("copy").textContent="Copied",()=>{getSelection().selectAllChildren($("code"));$("copy").textContent="Selected, press copy"});
+$("foot").textContent=`Run on ${D[0].ran_at} with Python ${D[0].python}, ${D[0].platform}.`;
+draw();
+}</script></body></html>
