@@ -1,4 +1,4 @@
-import hashlib, io, json, unittest
+import hashlib, html, io, json, re, unittest
 from pathlib import Path
 from libtopper.mcp import serve
 import tempfile
@@ -37,4 +37,16 @@ class T(unittest.TestCase):
                 {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "pick_library", "arguments": {}}}, {"jsonrpc": "2.0", "id": 3, "method": "nope"}]
         out = io.StringIO(); serve(io.StringIO("\n".join(map(json.dumps, msgs)) + "\n{bad\n"), out); r = [json.loads(l) for l in out.getvalue().splitlines()]
         self.assertEqual(len(r), 4); self.assertTrue(r[1]["result"]["isError"]); self.assertEqual(r[2]["error"]["code"], -32601); self.assertEqual(r[3]["error"]["code"], -32700)
+    def test_page_and_readme_match_the_agent_test(self):
+        note = re.search(r'ADVICE = """(.*?)"""', (ROOT / "eval/generate.py").read_text(encoding="utf-8"), re.S)[1]
+        for f in ("template.html", "index.html"):
+            page = (ROOT / "docs" / f).read_text(encoding="utf-8")
+            self.assertEqual(html.unescape(re.search(r'data-text="([^"]*)"', page)[1]), note, f)
+            report = (ROOT / "eval/results/agent/report.txt").read_text(encoding="utf-8")
+            row = lambda k: [float(x) for x in re.search(rf"^{k} +without ([\d.]+) +advice ([\d.]+) +list ([\d.]+)", report, re.M).groups()]
+            race = json.loads(re.search(r"RACE=(\[\[.*?\]\]);", page)[1])
+            self.assertEqual([r[1] for r in race], [round(x) for x in row("lines")])
+            for r, x in zip(race, row("ok"), strict=True): self.assertAlmostEqual(float(r[2][:-1]), x, delta=0.06)
+            self.assertEqual([r[3] for r in race], [f"${x:.3f}" for x in row("usd")])
+        self.assertIn(note.strip(), (ROOT / "README.md").read_text(encoding="utf-8"))
 if __name__ == "__main__": unittest.main()

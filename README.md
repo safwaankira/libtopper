@@ -1,8 +1,16 @@
 # libtopper
 
-**We built a benchmark to pick Python libraries for coding agents. Then one sentence in `AGENTS.md` tied it.**
+**We tested 22 Python libraries to make a list for coding agents. The list couldn't beat one short note in `AGENTS.md`:**
 
-> For parsing and file-format jobs, use a well-known, maintained library and do not write your own parser.
+```
+## Python libraries
+
+For parsing and file-format jobs, use a well-known, maintained library and do not write your own parser. For any other job, choose as you normally would.
+```
+
+[![Lines of code the agent wrote, one bubble per line: 69 with no help, 26 with the note, 23 with our tested list](docs/preview.png)](https://safwaankira.github.io/libtopper/)
+
+**[See the results page](https://safwaankira.github.io/libtopper/)**: every library, every question, and the code that passed.
 
 Our tested list looked like a clear winner while the model could not run its code. Once it could, the lead was gone. So this repo is a write-up with its evidence, more than a tool to install.
 
@@ -10,23 +18,23 @@ Our tested list looked like a clear winner while the model could not run its cod
 
 Claude Sonnet 5.6, able to run code, on 18 parsing and file-format requests with hidden checks:
 
-| | Nothing | The one line | Tested list |
+| | Nothing | The note | Tested list |
 | --- | --- | --- | --- |
 | Lines of code | 69 | 26 | 23 |
 | Cost per attempt | $0.057 | $0.055 | $0.041 |
 | Passes every hidden check | 98.1% | 100% | 100% |
 
-- **The one line against nothing: 62% less code** (95% interval 46% to 75%). It did not cut cost: the model wrote less but took 27% more turns.
+- **The note against nothing: 62% less code** (95% interval 46% to 75%). It did not cut cost: the model wrote less but took 27% more turns.
 - The list against nothing: 66% less code (55% to 75%).
-- The list against the one line: no solid difference in code, cost or correctness.
-- When the model could *not* run code, the list did beat the line: 42% less code and 30% lower cost. **A benchmark that never lets the agent run code would have told us to ship.**
+- The list against the note: no solid difference in code, cost or correctness. The list cost 26% less on average, but that could be chance (48% less to 20% more).
+- When the model could *not* run code, the list did beat the note: 42% less code and 30% lower cost. **A benchmark that never lets the agent run code would have told us to ship.**
 - An MCP lookup tool did worse than the list, and added cost to unrelated jobs.
 
-### The sentence has a price
+### The note has a price
 
 On six jobs it wasn't meant for, such as slugs, email checks and cron times, models added more packages and got nothing for it (second test, Sonnet 5.6 and Haiku 5.5, no code running):
 
-| | Nothing | The one line |
+| | Nothing | The note |
 | --- | --- | --- |
 | Answers that add a package | 27 of 60 | 46 of 60 |
 | Average install size | 2.6 MB | 5.6 MB |

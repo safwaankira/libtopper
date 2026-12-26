@@ -1,6 +1,6 @@
 # Third test: agents that can run their code
 
-**The list is not proven better than one line of plain advice.** Run on 22 December 2026 with Claude Sonnet 5.6: 157 of 162 attempts, stopped at the $8 cap ($7.91 spent). The table uses the 49 sets completed in all three versions.
+**The list is not proven better than a short note of plain advice.** Run on 22 December 2026 with Claude Sonnet 5.6: 157 of 162 attempts, stopped at the $8 cap ($7.91 spent). The table uses the 49 sets completed in all three versions.
 
 | | Nothing | Plain advice | List | List against advice (95% interval) |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ One attempt failed a hidden check: a hand-written date parser, with no help, tha
 In the first two tests the model could not run anything. Real agents can, and may fix their own mistakes. Does the list still help then?
 
 - The 18 covered prompts and their hidden checks, unchanged. Claude Sonnet 5.6, 3 attempts each.
-- Three versions: nothing, one line of plain advice, and the list. 162 attempts.
+- Three versions: nothing, a short note of plain advice (`ADVICE` in [generate.py](generate.py)), and the list. 162 attempts.
 - The model has a `run_python` tool: any PyPI package, no network at run time, up to 10 turns. PDF, Excel and encoding prompts come with sample files. They look like the hidden files but have different content.
 - **Primary number:** cost per attempt, list against advice. It counts every turn, so it includes the time spent testing and fixing.
 - **Also reported:** pass rate, turns, lines of code, and answers that ran cleanly for the model but fail a hidden check.

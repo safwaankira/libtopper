@@ -1,4 +1,4 @@
-"""Writes site/index.html from the committed results."""
+"""Writes docs/index.html (the GitHub Pages site) from the committed results."""
 import json
 from pathlib import Path
 H = Path(__file__).parent

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>libtopper: our tested list couldn’t beat one short note</title>
+<meta name="description" content="We put 22 Python libraries through exams to pick the best ones for coding agents. Our list couldn’t beat one short note in AGENTS.md. Copy the note, and see every score.">
+<meta property="og:title" content="We tested 22 Python libraries. Our list couldn’t beat one short note.">
+<meta property="og:description" content="For coding agents that can run their own code, two sentences in AGENTS.md did about as well as our list of tested picks.">
+<meta property="og:image" content="https://safwaankira.github.io/libtopper/preview.png"><meta property="og:url" content="https://safwaankira.github.io/libtopper/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23c21563'/%3E%3Ccircle cx='10' cy='16' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='16' r='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}body{margin:0}
+.page{--bg:#fff;--sheet:#ffe9f2;--line:#c21563;--ink:#25141d;--soft:#6d4a5a;--lead:#2b2a33;--field:#c21563;--narrow:"Barlow Semi Condensed","Arial Narrow",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+ container-type:inline-size;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+@media(prefers-color-scheme:dark){.page{--bg:#250a19;--sheet:#3a1129;--line:#ff7db3;--ink:#ffeef5;--soft:#d9a9bf;--lead:#f0d6e3;--field:#8f0f49}}
+h1,h2,h3{font-family:var(--narrow);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3.4cqi,38px)}h3{font-size:24px}
+p{margin:0;max-width:64ch}a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.band{padding:clamp(32px,4.4cqi,60px) max(5cqi,20px)}.in{max-width:1120px;margin:auto}.soft{color:var(--soft)}
+.sheet{background:var(--sheet)}
+.nav{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}.nav b{font:700 22px/1 var(--narrow)}
+.top{padding-top:22px}.top h1{font-size:clamp(38px,5.4cqi,64px);margin:clamp(26px,4cqi,48px) 0 14px;max-width:none}.top .soft{font-size:19px;max-width:none;text-wrap:pretty}
+/* the finding: the sentence, printed as the pink header block of an exam form */
+.line{background:var(--field);color:#fff;border-radius:4px;margin-top:22px;padding:clamp(20px,2.6cqi,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center}
+.line p{font:600 clamp(21px,2.3cqi,28px)/1.28 var(--narrow);max-width:none;text-wrap:pretty}
+.line p span{display:block}.line p .h{font:500 15px/1.4 var(--mono);margin-bottom:8px}.line p span+span+span{margin-top:6px}
+.line button,.cmd button{min-height:48px;padding:8px 20px;border:0;border-radius:3px;background:#fff;color:#a30f50;font-weight:600;white-space:nowrap}.line :focus-visible,.cmd :focus-visible{outline-color:#fff;outline-offset:3px}
+/* one filled bubble = one line of code; 23 to a row, so the tested list is exactly one row */
+.race{margin:22px 0 0;padding:0;list-style:none}.race li{display:grid;grid-template-columns:14px 210px minmax(0,1fr) 230px;gap:6px 20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}.race li:last-child{border-bottom:1px solid var(--line)}
+.race li::before,.row::before{content:"";width:14px;height:9px;background:var(--lead)}
+.race b{font:700 24px/1.1 var(--narrow)}.dots{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:5px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--lead)}
+.race .n{font:700 34px/1 var(--narrow);font-variant-numeric:tabular-nums}.race .n small{font:500 16px/1 Barlow,sans-serif;color:var(--soft);margin-left:6px}.race .f{font-size:15px;line-height:1.4;color:var(--soft);display:block;margin-top:5px}
+.hero-n{display:block}.cap{margin-top:18px;font-size:15.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5cqi,72px)}.two p{margin-top:10px}.two strong{font-weight:600}.two .src{font-size:15px;color:var(--soft)}
+.cmd{background:var(--field);color:#fff;border-radius:4px;margin-top:18px;padding:16px;display:grid;gap:14px;justify-items:start}.cmd code{font:14px/1.6 var(--mono);overflow-wrap:break-word}.cmd button{min-height:44px;padding:6px 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}.tabs button{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:none;border-radius:3px;font-weight:500}.tabs button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.key{margin:0 0 12px;font-size:15px;color:var(--soft)}.key i{display:inline-block;width:15px;height:15px;border-radius:50%;border:1.6px solid var(--line);vertical-align:-2px;margin-right:6px}.key i.y{background:var(--lead);border-color:var(--lead)}.key span{margin-right:18px}
+.row{display:grid;grid-template-columns:14px 210px minmax(0,1fr) 70px;gap:6px 20px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.row:last-child{border-bottom:1px solid var(--line)}
+.who b{display:block;font:700 20px/1.1 var(--narrow);overflow-wrap:anywhere}.who span{font-size:14px;color:var(--soft)}
+.bub{display:grid;grid-template-columns:repeat(var(--n),minmax(0,42px));gap:clamp(3px,.7cqi,9px)}.bub button{aspect-ratio:1;border-radius:50%;border:1.6px solid var(--line);background:none;color:var(--line);font-size:13px;line-height:1;padding:0;font-weight:600}
+.bub .y{background:var(--lead);border-color:var(--lead);color:var(--sheet)}.bub button:focus-visible{outline-color:var(--ink);outline-offset:5px}.bub [aria-pressed=true]{box-shadow:0 0 0 2px var(--sheet),0 0 0 5px var(--line)}
+.sc{font:700 24px/1 var(--narrow);text-align:right;font-variant-numeric:tabular-nums}
+.note{margin-top:16px;min-height:62px}.note b{display:block;font-size:18px;font-weight:600}.note p{overflow-wrap:anywhere}
+.ans{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4cqi,56px);margin-top:22px;padding-top:28px;border-top:1px solid var(--line)}.ans h3{font-size:30px;overflow-wrap:anywhere}.ans p{margin-top:10px}
+.code{background:var(--bg);padding:16px 18px;border-radius:4px}.code button{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:none;border-radius:3px;font-weight:500;margin:0 0 12px}pre{margin:0;white-space:pre-wrap;overflow-wrap:break-word;font:14px/1.55 var(--mono)}
+.lim ul{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,5cqi,72px)}.lim li{color:var(--soft)}.lim li b{display:block;font-weight:600;font-size:18px;color:var(--ink);margin-bottom:3px}
+.foot{margin-top:30px;font-size:15px}
+@container (max-width:720px){
+ .top h1{font-size:38px;margin-top:24px}.top .soft{font-size:17px}.line{grid-template-columns:1fr;margin-top:16px;padding:18px}.line button{width:100%}
+ .band{padding-block:30px}.two,.ans,.lim ul{grid-template-columns:1fr}
+ .race li{grid-template-columns:10px minmax(0,1fr) auto;gap:10px;padding:14px 0}.race li::before,.row::before{width:10px}.race .dots{grid-column:1/-1;grid-row:2;gap:4px}.race .side{display:contents}.race .n{font-size:28px}.race .f{grid-column:1/-1;margin:0}.race b{font-size:21px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 6px}
+ .row{grid-template-columns:10px minmax(0,1fr) auto;gap:8px 10px}.bub{grid-column:1/-1;grid-row:2}.bub.many{grid-template-columns:repeat(7,minmax(0,42px));gap:6px}pre{font-size:13px;tab-size:2}
+}
+@container (min-width:720.01px) and (max-width:940px){.bub.many{grid-template-columns:repeat(7,minmax(0,42px))}}
+@media (prefers-reduced-motion:no-preference){.race.go i{animation:fill .18s both;animation-delay:calc(var(--i)*14ms)}@keyframes fill{from{background:transparent;box-shadow:inset 0 0 0 1.6px var(--line)}}}
+</style></head><body><div class="page">
+<header class="band top"><div class="in">
+<div class="nav"><b>libtopper</b><a href="https://github.com/safwaankira/libtopper">Code and raw results on GitHub</a></div>
+<h1>We tested 22 Python libraries. <br>Our list couldn’t beat one short note.</h1>
+<p class="soft">When an agent can run its own code, adding this to AGENTS.md did about as well as our list of tested picks.</p>
+<div class="line"><p id="line" data-text="## Python libraries&#10;&#10;For parsing and file-format jobs, use a well-known, maintained library and do not write your own parser. For any other job, choose as you normally would.&#10;"><span class="h">## Python libraries</span><span>For parsing and file-format jobs, use a well-known, maintained library and do not write your own parser.</span><span>For any other job, choose as you normally would.</span></p><button type="button" data-copy="line">Copy the note</button></div>
+</div></header>
+<main>
+<section class="band sheet"><div class="in"><h2>Each bubble is a line of code the agent wrote. Fewer is better.</h2>
+<ol class="race" id="race"></ol>
+<p class="cap soft">Averages for Claude Sonnet 5.6, running its own code, on 18 requests (49 complete sets). The list’s small lead over the note could be chance: on cost, the likely range runs from 48% cheaper to 20% dearer. The note wasn’t clearly cheaper than no help either.</p></div></section>
+<section class="band"><div class="in two">
+<div><h2>The note has a price</h2><p>On six jobs it wasn’t meant for, such as slugs and email checks, <strong>46 of 60 answers added a package, up from 27</strong>. They were no more correct. Use it only where extra packages are fine.</p><p class="src">Sonnet 5.6 and Haiku 5.5, not running code.</p></div>
+<div><h2>When our tested list is worth it</h2><p>If your agent <strong>can’t run code</strong>, the list beat the note: 42% less code at 30% lower cost, across Sonnet 5.6 and Haiku 5.5. This adds it to AGENTS.md:</p>
+<div class="cmd"><code id="cmd">uvx --from git+https://<wbr>github.com/<wbr>safwaankira/<wbr>libtopper libtopper agents --write AGENTS.md</code><button type="button" data-copy="cmd">Copy the command</button></div></div>
+</div></section>
+<section class="band sheet"><div class="in"><h2>How each library scored</h2><div class="tabs" id="tabs" role="group" aria-label="Job"></div>
+<p class="key"><span><i class="y" aria-hidden="true"></i>passed</span><span><i aria-hidden="true"></i>failed</span>Choose a bubble to see the question.</p>
+<div id="rows"></div><div class="note" id="note" aria-live="polite"></div>
+<div class="ans"><div id="ans"></div><div class="code"><button type="button" data-copy="code">Copy the code</button><pre id="code" tabindex="0"></pre></div></div></div></section>
+<section class="band lim"><div class="in"><h2>What these scores can’t tell you</h2><ul>
+<li><b>The exams are small</b>Full marks means a library handled these cases only. Sonnet later found gaps in json-repair and dateparser, which both have full marks here.</li>
+<li><b>One short setup per library</b>A better configuration could score higher.</li>
+<li><b>Claude models only</b>The same person wrote the requests and the exams.</li>
+<li><b>Ties are broken the same way</b>Permissive licence first, then the smaller install, then speed.</li></ul>
+<p class="foot soft" id="foot"></p></div></section>
+</main></div>
+<script>{
+const D=/*DATA*/[];
+const SHORT={"extract-pdf-text":"PDF text","repair-json":"Broken JSON","parse-dates":"Mixed dates","html-to-markdown":"HTML to Markdown","read-xlsx":"Excel files","decode-unknown-text":"Unknown encodings"};
+const RACE=[["No help",69,"98.1%","$0.057"],["The note",26,"100%","$0.055"],["Our tested list",23,"100%","$0.041"]]; // eval/results/agent/report.txt
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+$("race").innerHTML=RACE.map(([n,l,ok,usd])=>`<li><b>${n}</b><div class="dots" aria-hidden="true">${Array.from({length:l},(_,i)=>`<i style="--i:${i}"></i>`).join("")}</div><div class="side"><span class="n">${l}<small>lines</small></span><span class="f">${ok} of attempts passed every hidden check, at ${usd} each</span></div></li>`).join("");
+let t=0;
+function note(r,q){const d=D[t],c=d.candidates[r],k=d.cases[q],x=c.cases[k.id];
+ document.querySelectorAll(".bub button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==r&&b.dataset.q==q));
+ $("note").innerHTML=`<b>Question ${q+1}: ${E(k.why)}</b><p>${E(c.name)} ${x.pass?"passed.":"failed: "+E(x.note)}</p>`}
+function draw(){const d=D[t];
+ $("tabs").innerHTML=D.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i==t}">${E(SHORT[x.task]||x.title)}</button>`).join("");
+ $("rows").innerHTML=d.candidates.map((c,r)=>`<div class="row"><div class="who"><b>${E(c.name)}</b><span>${c.package=="stdlib"?"built into Python":c.size_mb+" MB"+(c.permissive?"":", copyleft or dual licence")}</span></div><div class="bub${d.cases.length>9?" many":""}" style="--n:${d.cases.length}">${d.cases.map((k,q)=>{const p=c.cases[k.id].pass;return`<button type="button" class="${p?"y":""}" data-r="${r}" data-q="${q}" aria-pressed="false" aria-label="${E(c.name)}, question ${q+1}, ${p?"passed":"failed"}">${q+1}</button>`}).join("")}</div><div class="sc">${c.passed}/${c.total}</div></div>`).join("");
+ let r=0,q=-1;d.candidates.some((c,i)=>{const j=d.cases.findIndex(k=>!c.cases[k.id].pass);if(j<0)return false;r=i;q=j;return true});note(r,Math.max(q,0));
+ const w=d.candidates[0],ties=d.candidates.slice(1).filter(c=>c.passed==w.passed),miss=d.cases.filter(k=>!w.cases[k.id].pass);
+ $("ans").innerHTML=`<h3>Top score: ${E(w.name)}</h3><p>Version ${E(w.version)}, ${E(w.license.replace(/ licen[cs]e$/i,""))} licence.</p>`+(miss.length?`<p><b>It still fails:</b> ${E(miss.map(k=>k.why).join("; "))}.</p>`:`<p>It passed all ${w.total} questions.</p>`)+ties.map(c=>{const f=d.cases.filter(k=>!c.cases[k.id].pass),same=f.length==miss.length&&f.every(k=>miss.includes(k)),why=w.permissive&&!c.permissive?"has a stricter licence":c.size_mb>w.size_mb?`is a larger install (${c.size_mb} MB)`:"ran slower";return `<p>${E(c.name)} has the same score but ${why}.`+(same?(f.length?` It fails the same question${f.length>1?"s":""}.`:""):` It fails a different one: ${E(f.map(k=>k.why).join("; "))}.`)+"</p>"}).join("");
+ $("code").textContent=w.code}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){t=+b.dataset.t;draw();$("tabs").children[t].focus()}};
+$("rows").onclick=e=>{const b=e.target.closest("button");if(b)note(+b.dataset.r,+b.dataset.q)};
+document.querySelectorAll("[data-copy]").forEach(b=>{const was=b.textContent;b.onclick=()=>{const s=$(b.dataset.copy),back=()=>setTimeout(()=>b.textContent=was,2000);(navigator.clipboard?navigator.clipboard.writeText(s.dataset.text||s.textContent):Promise.reject()).then(()=>{b.textContent="Copied";back()},()=>{if(s.dataset.text)s.textContent=s.dataset.text.trim(),s.style.whiteSpace="pre-wrap";getSelection().selectAllChildren(s);b.textContent="Selected, press copy";back()})}});
+$("foot").textContent=`Library exams run on ${D[0].ran_at} with Python ${D[0].python}, ${D[0].platform}, offline, using the exact code shown.`;
+draw();
+if("IntersectionObserver"in window)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$("race").classList.add("go");o.disconnect()}},{threshold:.3}).observe($("race"));
+}</script></body></html>
