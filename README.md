@@ -40,10 +40,10 @@ Three tests, about 1,100 attempts, with every prompt, check and raw answer: [too
 
 If you still want named picks, this adds about 400 tokens to `AGENTS.md`. It covers six jobs, all Python: broken JSON from LLMs, mixed-format dates, HTML to Markdown, PDF text, unknown text encodings, and Excel files. It is most likely to help an agent that cannot run code.
 
-Needs [uv](https://docs.astral.sh/uv/). Not on PyPI yet, so point it at a checkout:
+Needs [uv](https://docs.astral.sh/uv/). Nothing to clone:
 
 ```
-uvx --from /path/to/libtopper libtopper agents --write AGENTS.md
+uvx --from git+https://github.com/safwaankira/libtopper libtopper agents --write AGENTS.md
 ```
 
 **Look things up instead:** `libtopper pick "extract text from pdf" --must-pass columns` prints the full code and every known failure. The same lookup is an MCP server (`libtopper mcp`) with `pick_library` and `list_exams`. In our test the server cut code less than the list did, and added 38% to Sonnet's cost on jobs without an exam, so prefer the list.
